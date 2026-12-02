@@ -6,7 +6,7 @@ The **Maestro Case Plan** binds everything you have built into one lifecycle, an
 
 ## First: register the Action App
 
-The case is generated, not written: the case skill converts `sdd.md` into the plan and leaves a list of what only you can fill.
+The case is generated, not written: the plan comes from `sdd.md`, and every fix to what the generator emits lives in one script, so a single command rebuilds the plan whenever the design moves. The case skill now prefers authoring the plan as TypeScript; on this exercise that route cannot yet write the claim record in your seat folder, so the seed's cookbook names the generator to use and says why.
 
 The two human gates are action tasks bound to the app's **known contract**. So the app is registered *now*: standalone, beside the solution, **an empty page plus its schema**. That is enough for the case to wire both gateways and prove every route from the command line; the screens replace the empty page at 3f and the case is never touched again.
 
@@ -21,7 +21,8 @@ The App contract is settled once and not revisited, because changing it after th
 Steps:
 
 - [x] Scaffold and deploy the Coded Action App `claim-review-<seat>` (beside the solution, stand-alone)
-- [x] Generate the case plan from `sdd.md`: `sdd resolve`, then `sdd convert`, then close what convert lists as unresolved
+- [x] Generate the case plan from `sdd.md` with the generator the cookbook names, and close what it leaves open
+- [x] Put every fix to the generated plan in one regeneration script; nothing is edited by hand
 - [x] Fix the shapes `check_caseplan.py` names
 - [x] Validate: `uip maestro case validate --strict --sdd sdd.md` + `check_caseplan.py`
 - [x] Upload the solution to Studio Web
@@ -50,7 +51,7 @@ uip maestro case validate <path-to>/caseplan.case --strict --sdd sdd.md
 python3 3d-case/check_caseplan.py <path-to>/caseplan.case
 ```
 
-The **strict profile** compares the plan against your own `sdd.md` and refuses a plain `Valid`. The shipped checker then catches shapes the validator passes and the runtime rejects, so it runs after every convert. Run the script as it ships: reimplementing its rules is not the gate.
+The **strict profile** compares the plan against your own `sdd.md` and refuses a plain `Valid`. The shipped checker then catches shapes the validator passes and the runtime rejects, so it runs after every regeneration. Run the script as it ships: reimplementing its rules is not the gate.
 
 The validator's errors are runtime failures spelled out in advance: a gate you route around does not go away; it fails later, at several minutes per deploy cycle.
 
@@ -74,7 +75,7 @@ Four case plans came from four different models and one PDD. The stages and gate
     From `3d-case/cookbook.md`, the picture every model laid its stages against:
 
     ```text
-    --8<-- "seeds/3d-case/cookbook.md:73:81"
+    --8<-- "seeds/3d-case/cookbook.md:80:88"
     ```
 
 === "Sonnet 5"

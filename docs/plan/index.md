@@ -17,13 +17,13 @@ When a coding agent builds, the build stops being the long pole. The stages arou
 | -------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
 | Process Definition Document (**PDD**)  | *What does the business do, and what must stay true?* | A business analyst, with the process owner                   | The solution architect. **Every design decision traces back to it.** |
 | Solution Design Document (**SDD**)     | *What is the solution, when it runs?*                 | The **uipath-planner** skill, driven by your agent (block 1) | Every build block. **Everything downstream binds to it.**            |
-| The implementation plan (**tasks.md**) | *What gets built, in what order, checked how?*        | The same skill (block 2)                                     | You and your agent, top to bottom.                                   |
+| The implementation plan (**tasks.md**) | *What gets built, in what order, checked how?*        | Your agent, from the SDD (block 2)                           | You and your agent, top to bottom.                                   |
 
 ```mermaid
 flowchart LR
   BA["Business<br>analyst"] -->|writes| PDD["PDD<br/>(the process)"]
   PDD -->|"uipath-planner"| SDD["SDD<br/>(the solution)"]
-  SDD -->|"uipath-planner"| T["tasks.md<br/>(the order)"]
+  SDD -->|"your agent"| T["tasks.md<br/>(the order)"]
   T -->|"3a–3f"| BUILD["the build"]
   BUILD -->|"4–5"| V["verify &<br>ship"]
 ```

@@ -10,9 +10,8 @@ The design says what the solution *is*; ten minutes now decide the order it gets
 
 Steps:
 
-- [x] Load the uipath-planner skill
-- [x] Derive `tasks.md` from `sdd.md` at the seed root
-- [x] Keep the case as one task: build it from `sdd.md` (resolve, convert, close what convert leaves); its stages are not listed here
+- [x] Your agent writes `tasks.md` from `sdd.md` at the seed root, in the planner's task format; the planner designs, it does not write this list
+- [x] Keep the case as one task: build it from `sdd.md` as the block 3d cookbook says; its stages are not listed here
 - [x] Order the tasks leaves-first: entity, agents, app registration all before the case
 - [x] Put a `Validate:` step on every generating task and a test task before every deploy
 - [x] Review top-to-bottom: nothing blocked by something further down
@@ -23,6 +22,9 @@ Steps:
 - **Leaves before consumers.** Nothing binds to something unbuilt: the Data Fabric Claim Record before anything writes to it, the seven Agents before the Case Plan that calls them. The least obvious leaf is the review app's *contract*: the case binds it, so the app is registered (empty page and all) before the case exists, and its screens come last of all, after real runs have produced real data. You'll see why when you get there.
 - **Routing, not re-description.** Each task names which skill builds it and which `sdd.md` sections to read, and nothing more. A task that re-explains the architecture is a second copy of the design; two copies of one fact always end up disagreeing.
 - **A check after every creation.** Every generating task carries a `Validate:` step, and a test task sits before anything deploys. The plan carries the discipline the build will be too busy for.
+
+!!! info "Where UiPath is going: the genome"
+    Handed a finished SDD, the planner skill now offers to write a **genome**: a build specification that restates the design for a coding agent, adds numbered acceptance criteria and configuration questions, and is carried out by a separate genome skill in one run. This workshop keeps `tasks.md`, because each block is proven on the platform before the next one starts, and a genome build runs every component at once and stops before anything is deployed. Decline the genome when the planner offers it.
 
 ## Review the plan
 
