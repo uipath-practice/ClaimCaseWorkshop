@@ -63,7 +63,7 @@ uip tools list
 uip skills list
 ```
 
-If all four answer sensibly, run the three `uip config`/`uip update` lines from step 2, then skip to step 5. Otherwise, do only the steps you're missing.
+If all four answer sensibly, run the two `uip config`/`uip update` lines from step 2, then skip to step 5. Otherwise, do only the steps you're missing.
 
 ### 2. Install the UiPath CLI
 
@@ -73,15 +73,20 @@ Install the CLI globally. This gives you the `uip` command.
 npm install -g @uipath/cli
 ```
 
-Then point it at the preview line this workshop is built on, and update to its latest version:
+Then switch it to the preview channel and update to the newest version. The workshop is tested on each new preview line as it ships:
 
 ```bash
-uip config set version 1.205
 uip config set updateChannel preview
 uip update
 ```
 
-Already have the CLI? Run these three anyway, so you're on the same line as the seed.
+Already have the CLI? Run these two anyway. If an older setup pinned a version, `uip update` reports it; remove the pin, because the current CLI no longer reads it.
+
+The case block builds with UiPath's builder SDK. Install it once:
+
+```bash
+npm install -g @uipath/maestro-builder-sdk
+```
 
 ### 3. Sign in
 
@@ -101,7 +106,7 @@ uip login
     uip skills install --agent claude
     ```
 
-    Skills install globally for Claude Code (the `--local` flag is for other agents). Restart Claude Code afterwards so it reloads plugins.
+    Skills install globally for Claude Code (the `--local` flag is for other agents). Restart Claude Code afterwards so it reloads plugins. Claude Code takes its skills from the `uipath` plugin: check its version with `/plugin`, and update it there if it is behind.
 
 === "Codex"
 

@@ -25,8 +25,8 @@ The prompt stops the agent after the design, and the task list comes in the next
 Steps:
 
 - [x] Read `PDD.md`, `CONFIG.md` and `contracts/` (components, claim entity, review task, provided processes)
-- [x] Load the uipath-planner skill; run autonomous, design only
-- [x] Write `sdd.md` at the seed root, with `Tasks file: tasks.md` in the handoff header
+- [x] Load the uipath-planner skill; run autonomous, design only (no task list, no genome)
+- [x] Write `sdd.md` at the seed root
 - [x] Add the two sdd-addendum sections (entity write-ownership matrix; design feedback to PDD)
 - [x] Run the gate: `python3 1-design/check_sdd.py sdd.md --pdd PDD.md`; fix findings and rerun until clean
 - [x] Update `PROGRESS.md`
