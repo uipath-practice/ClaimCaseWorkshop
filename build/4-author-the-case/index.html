@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1449,7 +1449,7 @@
 <p>The <strong>Maestro Case Plan</strong> binds everything you have built into one lifecycle, and this block deliberately stops at <em>authored and validated</em>, never run. The split matters: a plan that will not validate is a <strong>design</strong> problem; a plan that validates and then misbehaves is a <strong>binding</strong> problem. Kept apart, each is debugged where it lives. Merged, the second gets debugged through redeploy cycles at several minutes each.</p>
 <p><em>The Work That Remains</em> describes exactly this shape, with an insurance claim as its own example: the <strong>case</strong> owns the lifecycle (opened, investigating, decided, closed); the stable stretches inside a stage run as declared <strong>workflow</strong> on rails, exact and tokenless; and where a stretch needs judgement, an agent takes one well-defined <strong>goal</strong> and finds the path at runtime. The three nest, and you are building all three at once.</p>
 <h2 id="first-register-the-action-app">First: register the Action App<a class="headerlink" href="#first-register-the-action-app" title="Permanent link">&para;</a></h2>
-<p>The case is generated, not written: the case skill converts <code>sdd.md</code> into the plan and leaves a list of what only you can fill.</p>
+<p>The case is generated, not written: the plan comes from <code>sdd.md</code>, and every fix to what the generator emits lives in one script, so a single command rebuilds the plan whenever the design moves. The case skill now prefers authoring the plan as TypeScript; on this exercise that route cannot yet write the claim record in your seat folder, so the seed's cookbook names the generator to use and says why.</p>
 <p>The two human gates are action tasks bound to the app's <strong>known contract</strong>. So the app is registered <em>now</em>: standalone, beside the solution, <strong>an empty page plus its schema</strong>. That is enough for the case to wire both gateways and prove every route from the command line; the screens replace the empty page at 3f and the case is never touched again.</p>
 <p>The App contract is settled once and not revisited, because changing it after the case binds <strong>breaks the bindings at both gateways</strong>. And the app build is a natural piece to delegate to a sub-agent: one contract file defines its entire I/O, and nothing about it needs this block's context.</p>
 <h2 id="the-prompt">The prompt<a class="headerlink" href="#the-prompt" title="Permanent link">&para;</a></h2>
@@ -1459,14 +1459,14 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Steps:
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">1.</span> <span class="gs">**Register the review app first.**</span> The two human gates are Action Center tasks bound to a Coded Action App, so it has to exist before the case: an empty page with the shape of <span class="sb">`contracts/review-task.md`</span>, built beside the solution and deployed on its own to your seat folder. Its screens come later. If you can hand work to a subagent, give it this, and write the app's name, id and folder into <span class="sb">`PROGRESS.md`</span> before you start the case.
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">2.</span> <span class="gs">**Generate the plan from `sdd.md`; don't write it by hand.**</span> Then close only what the generator leaves for you.
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">2.</span> <span class="gs">**Generate the plan from `sdd.md` with the generator the cookbook names; don't write it by hand.**</span> Close what it leaves open, and put every fix you make to what it emits in one script, so a single command regenerates the plan from <span class="sb">`sdd.md`</span> with all of them applied.
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">3.</span> Fix the shapes the generator is known to get wrong on this case, and run the case checker.
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">4.</span> <span class="gs">**Lay the diagram out so it reads as the process**</span>: the decision path left to right, each side lane next to the stage it leaves from, nothing overlapping.
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">5.</span> Validate the plan strictly against <span class="sb">`sdd.md`</span>, upload the solution, and give me the Studio Web link so I can look at the diagram.
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Guidelines:
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">-</span><span class="w"> </span>Everything the case binds must already exist and be published. That is what your task list ordered.
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">-</span><span class="w"> </span>If the generator gets something else wrong, log it. Fix <span class="sb">`sdd.md`</span> and regenerate only before any hand edit; after one, every regeneration has to be redone by hand.
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">-</span><span class="w"> </span>If the generator gets something else wrong, log it and add the fix to your script. When the design moves, change <span class="sb">`sdd.md`</span> and regenerate; nothing in the plan is edited by hand.
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">-</span><span class="w"> </span>Every error the validator prints is a runtime failure waiting to happen, not strictness.
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="gs">**Done when:**</span>
@@ -1478,7 +1478,8 @@
 <p>Steps:</p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Scaffold and deploy the Coded Action App <code>claim-review-&lt;seat&gt;</code> (beside the solution, stand-alone)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Generate the case plan from <code>sdd.md</code>: <code>sdd resolve</code>, then <code>sdd convert</code>, then close what convert lists as unresolved</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Generate the case plan from <code>sdd.md</code> with the generator the cookbook names, and close what it leaves open</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Put every fix to the generated plan in one regeneration script; nothing is edited by hand</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Fix the shapes <code>check_caseplan.py</code> names</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Validate: <code>uip maestro case validate --strict --sdd sdd.md</code> + <code>check_caseplan.py</code></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Upload the solution to Studio Web</li>
@@ -1505,7 +1506,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uip<span class="w"> </span>maestro<span class="w"> </span><span class="k">case</span><span class="w"> </span>validate<span class="w"> </span>&lt;path-to&gt;/caseplan.case<span class="w"> </span>--strict<span class="w"> </span>--sdd<span class="w"> </span>sdd.md
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python3<span class="w"> </span>3d-case/check_caseplan.py<span class="w"> </span>&lt;path-to&gt;/caseplan.case
 </code></pre></div>
-<p>The <strong>strict profile</strong> compares the plan against your own <code>sdd.md</code> and refuses a plain <code>Valid</code>. The shipped checker then catches shapes the validator passes and the runtime rejects, so it runs after every convert. Run the script as it ships: reimplementing its rules is not the gate.</p>
+<p>The <strong>strict profile</strong> compares the plan against your own <code>sdd.md</code> and refuses a plain <code>Valid</code>. The shipped checker then catches shapes the validator passes and the runtime rejects, so it runs after every regeneration. Run the script as it ships: reimplementing its rules is not the gate.</p>
 <p>The validator's errors are runtime failures spelled out in advance: a gate you route around does not go away; it fails later, at several minutes per deploy cycle.</p>
 <h2 id="proof">Proof<a class="headerlink" href="#proof" title="Permanent link">&para;</a></h2>
 <p><strong>The diagram is a deliverable.</strong> A case plan a business user cannot follow is a case plan nobody signs. Open it in <strong>Studio Web</strong> and read it as they would.</p>
@@ -1662,7 +1663,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       
