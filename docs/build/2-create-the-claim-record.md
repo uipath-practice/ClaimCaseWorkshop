@@ -20,7 +20,6 @@ Steps:
 
 ## What the agent will review
 
-- **One create, from a file.** Update takes a different body shape from the one `get` returns, so the natural read-edit-write loop does not work here. Creating fresh from a schema file is one call and no repair.
 - **Two budgets, and they are not the same number.** JSON columns hold 10,000 characters, and every producer budgets 8,000 in its prompt; that headroom is part of the contract. Separately, every *consumer's* summed inputs must stay under the platform's cap on serialized arguments. Your SDD already states both as arithmetic; this is where the numbers become real.
 - **The connection is shared, and that's deliberate.** Authorizing a Data Fabric connection is an interactive OAuth consent. One shared connection serves every seat.
 

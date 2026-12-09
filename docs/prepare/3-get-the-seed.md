@@ -86,7 +86,7 @@ For example `--identify "Claude Code" "Opus 5.5" --effort medium`. The seat come
 
 ## Pre-flight
 
-- [ ] `uip login status`: right tenant, right folder. Nearly every "not found" is a wrong tenant, a wrong folder or a stale cache, so build the habit now
+- [ ] `uip login status`: right tenant, right folder; build the habit now
 - [ ] `uip --version`: the CLI and each tool update themselves on their first use each day, within the version line `CONFIG.md` pins, so the version you ran can change between blocks. Note it at each block start.
 - [ ] `python3 log-finding.py --identify`: done once, as in *Register your build* above; it also records your CLI version, so results are diagnosable
 - [ ] Open `README.md` in the seed and read "The sequence"; it takes five minutes and explains the whole day

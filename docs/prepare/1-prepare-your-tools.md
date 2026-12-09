@@ -80,7 +80,7 @@ uip config set updateChannel preview
 uip update
 ```
 
-Already have the CLI? Run these two anyway. If an older setup pinned a version, `uip update` reports it; remove the pin, because the current CLI no longer reads it.
+Already have the CLI? Run these two anyway.
 
 The case block builds with UiPath's builder SDK. Install it once:
 
@@ -141,7 +141,7 @@ uip skills update
 
 ### 5. Set up your agent's shell
 
-Do this before block 1. An agent that cannot run `uip` the way your terminal does loses its sign-in half-way through a block, and the error says *refresh token invalid* although your login is fine.
+Do this before block 1. An agent that cannot run `uip` the way your terminal does loses its sign-in half-way through a block.
 
 === "Claude Code"
 
@@ -152,8 +152,6 @@ Do this before block 1. An agent that cannot run `uip` the way your terminal doe
       "sandbox": { "excludedCommands": ["uip"] }
     }
     ```
-
-    The agent should call `uip` directly: a script that calls `uip` for it still runs inside the sandbox.
 
 === "Codex"
 
@@ -176,7 +174,7 @@ which uipath skills I can use? can you list tenants within environments I'm conn
 ```
 
 [[[
-A correctly set-up agent will use the tools and give you the answer. If it doesn't recognize UiPath tasks, restart your coding agent once so it reloads plugins.
+A correctly set-up agent will use the tools and give you the answer.
 |30|
 ![A coding agent proposing the uip command sequence after a plain-language request](1-prepare-your-tools.images/verify-agent-proposes-commands.png){ .screenshot }
 ]]]
@@ -186,11 +184,9 @@ A correctly set-up agent will use the tools and give you the answer. If it doesn
 !!! info "Sessions, security, and what the agent may do"
     Everything the agent does goes through the `uip` CLI, and the CLI is signed in as exactly one identity: **yours**. It cannot reach anything your account cannot reach, and no setting makes it safer than your account. Three habits follow:
 
-    - **Approve commands as they come, and allow the build loop once.** Avoid a blanket `uip` allow rule, since it also covers destructive commands. Read/list prefixes are fine to approve permanently. Before block 3, allow the loop your agent repeats in every block (pack, publish, deploy, upload) and edits to your seat's own `caseplan.case` and `sdd.md`. An agent's safety check can refuse a plain edit of its own case file mid-block, and a block that stops to ask proves nothing.
+    - **Approve commands as they come, and allow the build loop once.** Avoid a blanket `uip` allow rule, since it also covers destructive commands. Read/list prefixes are fine to approve permanently. Before block 3, allow the loop your agent repeats in every block (pack, publish, deploy, upload) and edits to your seat's own `caseplan.case` and `sdd.md`. A block that stops to ask proves nothing.
     - **Keep secrets out of prompts and project files.** Credentials belong in a secret store, never in the conversation.
     - **Review before you deploy.** A coding agent does not validate the compliance of generated code; that stays your job.
-
-    Some agents run commands in isolated environments and may not see your real session. If `uip login status` works in your terminal but the agent says otherwise, its sandbox is in the way: step 5.
 
 ## Read more
 

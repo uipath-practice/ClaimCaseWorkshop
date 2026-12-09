@@ -24,7 +24,7 @@ Steps:
 - **A check after every creation.** Every generating task carries a `Validate:` step, and a test task sits before anything deploys. The plan carries the discipline the build will be too busy for.
 
 !!! info "Where UiPath is going: the genome"
-    Handed a finished SDD, the planner skill now offers to write a **genome**: a build specification that restates the design for a coding agent, adds numbered acceptance criteria and configuration questions, and is carried out by a separate genome skill in one run. This workshop keeps `tasks.md`, because each block is proven on the platform before the next one starts, and a genome build runs every component at once and stops before anything is deployed. Decline the genome when the planner offers it.
+    The planner can also write a **genome**: one build specification with numbered acceptance criteria, carried out by a genome skill in a single run. This workshop keeps `tasks.md`, because each block is proven on the platform before the next one starts.
 
 ## Review the plan
 
@@ -50,7 +50,7 @@ Evidence from a real run of this block: 33 tasks, every one carrying a `Validate
        blocked-by: T1
        Validate: `check_extraction_keys.py` reports every design path resolved…
 
-    Task T3 — uipath-platform — Create the claim entity ClaimCase_<seat> in the seat folder
+    Task T3 — uipath-platform — Create the claim entity ClaimCase<seat> in the seat folder
        blocked-by: none
        Validate: the read-back schema matches `sdd.md` *Case Entity* on all 36 columns and their types
 

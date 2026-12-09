@@ -6,7 +6,7 @@ The **Maestro Case Plan** binds everything you have built into one lifecycle, an
 
 ## First: register the Action App
 
-The case is generated, not written: the plan comes from `sdd.md`, and every fix to what the generator emits lives in one script, so a single command rebuilds the plan whenever the design moves. The case skill now prefers authoring the plan as TypeScript; on this exercise that route cannot yet write the claim record in your seat folder, so the seed's cookbook names the generator to use and says why.
+The case is generated, not written: the plan comes from `sdd.md`, and every fix to what the generator emits lives in one script, so a single command rebuilds the plan whenever the design moves.
 
 The two human gates are action tasks bound to the app's **known contract**. So the app is registered *now*: standalone, beside the solution, **an empty page plus its schema**. That is enough for the case to wire both gateways and prove every route from the command line; the screens replace the empty page at 3f and the case is never touched again.
 
@@ -75,7 +75,7 @@ Four case plans came from four different models and one PDD. The stages and gate
     From `3d-case/cookbook.md`, the picture every model laid its stages against:
 
     ```text
-    --8<-- "seeds/3d-case/cookbook.md:80:88"
+    --8<-- "seeds/3d-case/cookbook.md:52:60"
     ```
 
 === "Sonnet 5"

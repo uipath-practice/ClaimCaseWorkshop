@@ -40,7 +40,7 @@ Coded Apps can be served locally and previewed before publishing to Orchestrator
 | `…?gate=review&state=decided`               | The confirmed figures carrying a real settlement override, not just the recommended numbers                 |
 
 !!! tip "Be there when it pauses"
-    This review needs a person at a browser, and the agent waits for you. Plan for it: know roughly when block 3f reaches its pause, and if someone else reviews for you (a colleague, the instructor), book them for that moment. An agent with no browser of its own cannot open the stand-in for you: it hands over the four URLs, the port it served on, and what each state should show, and waits for your answer. Tell it what you saw in plain words; *"approved"* is an answer too.
+    This review needs a person at a browser, and the agent waits for you. Plan for it: know roughly when block 3f reaches its pause, and if someone else reviews for you (a colleague, the instructor), book them for that moment. The agent hands over the four URLs and what each state should show, and waits for your answer. Tell it what you saw in plain words; *"approved"* is an answer too.
 
 Reading is half of it; **use the controls too**, because the stand-in runs the same form code the deployed app will:
 
@@ -90,7 +90,7 @@ Your reviewer approving all four localhost states is the first gate. After the o
 
 ## In Action Center, after the publish (by you)
 
-The CLI proof shows the case and the record agree; it never opens the screen. Only a signed-in person proves the deployed app in its real host: the sign-in through the shared registration, the PDF viewer in a production build (it can render locally and fail deployed), and the controls sending what the reviewer chose. Find it now, because Verify decides every task from the command line, and a screen fault found after it costs a republish while every task decided meanwhile stays as it was written.
+The CLI proof shows the case and the record agree; it never opens the screen. Only a signed-in person proves the deployed app in its real host: the sign-in through the shared registration, the PDF viewer in a production build, and the controls sending what the reviewer chose. Find it now, because Verify decides every task from the command line, and a screen fault found after it costs a republish while every task decided meanwhile stays as it was written.
 
 Ask your agent to leave **one fresh claim waiting at each gate** for you, then open each task from Action Center:
 
