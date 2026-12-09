@@ -35,7 +35,7 @@ The generator takes four dials, and this is where they matter:
 | `profileId` | Repeats a claimant (`claims-profile-01`…`12`): the reproducibility tool |
 | `seed` | Makes the documents themselves identical between runs |
 
-A scenario does not guarantee a route; a pinned id does. The `auto-settle` scenario *suppresses* a pin entirely, so aim with the matching fail scenario plus the exact id. The generator's own fault message on an unknown id lists the valid ones. Then read the claim's own answer key to confirm the pin landed **before** treating the run as evidence.
+A scenario does not guarantee a route; a pinned id does. The `auto-settle` scenario *suppresses* a pin entirely, so aim with the matching fail scenario plus the exact id. Then read the claim's own answer key to confirm the pin landed **before** treating the run as evidence.
 
 ## Read the key by probe
 
