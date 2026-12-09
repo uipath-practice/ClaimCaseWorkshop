@@ -1612,7 +1612,7 @@ CL --&gt; PL</code></pre>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>updateChannel<span class="w"> </span>preview
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uip<span class="w"> </span>update
 </code></pre></div>
-<p>Already have the CLI? Run these two anyway. If an older setup pinned a version, <code>uip update</code> reports it; remove the pin, because the current CLI no longer reads it.</p>
+<p>Already have the CLI? Run these two anyway.</p>
 <p>The case block builds with UiPath's builder SDK. Install it once:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@uipath/maestro-builder-sdk
 </code></pre></div>
@@ -1654,7 +1654,7 @@ CL --&gt; PL</code></pre>
 <p><code>uip update</code> updates the tools and refreshes the installed skills too. Run it between blocks, never while your agent is working.</p>
 <p><code>uip --help</code> and <code>uip &lt;command&gt; --help</code> are your best friends, right after your coding agent.</p>
 <h3 id="5-set-up-your-agents-shell">5. Set up your agent's shell<a class="headerlink" href="#5-set-up-your-agents-shell" title="Permanent link">&para;</a></h3>
-<p>Do this before block 1. An agent that cannot run <code>uip</code> the way your terminal does loses its sign-in half-way through a block, and the error says <em>refresh token invalid</em> although your login is fine.</p>
+<p>Do this before block 1. An agent that cannot run <code>uip</code> the way your terminal does loses its sign-in half-way through a block.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Claude Code</label><label for="__tabbed_2_2">Codex</label><label for="__tabbed_2_3">OpenCode</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1663,7 +1663,6 @@ CL --&gt; PL</code></pre>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">"sandbox"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"excludedCommands"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"uip"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">}</span>
 </code></pre></div>
-<p>The agent should call <code>uip</code> directly: a script that calls <code>uip</code> for it still runs inside the sandbox.</p>
 </div>
 <div class="tabbed-block">
 <p>With full access (<code>sandbox_mode: danger-full-access</code>) Codex runs <code>uip</code> as your terminal does, and nothing else is needed. In a sandboxed mode, tell it once, at the start: <em>"When using the UiPath CLI, prefer escalated execution because sandboxed commands may not reflect my real terminal session."</em></p>
@@ -1681,7 +1680,7 @@ CL --&gt; PL</code></pre>
 </code></pre></div>
 <div class="img-cols img-cols-30">
 <div>
-<p>A correctly set-up agent will use the tools and give you the answer. If it doesn't recognize UiPath tasks, restart your coding agent once so it reloads plugins.
+<p>A correctly set-up agent will use the tools and give you the answer.
   </p>
 </div>
 <div>
@@ -1694,11 +1693,10 @@ CL --&gt; PL</code></pre>
 <p class="admonition-title">Sessions, security, and what the agent may do</p>
 <p>Everything the agent does goes through the <code>uip</code> CLI, and the CLI is signed in as exactly one identity: <strong>yours</strong>. It cannot reach anything your account cannot reach, and no setting makes it safer than your account. Three habits follow:</p>
 <ul>
-<li><strong>Approve commands as they come, and allow the build loop once.</strong> Avoid a blanket <code>uip</code> allow rule, since it also covers destructive commands. Read/list prefixes are fine to approve permanently. Before block 3, allow the loop your agent repeats in every block (pack, publish, deploy, upload) and edits to your seat's own <code>caseplan.case</code> and <code>sdd.md</code>. An agent's safety check can refuse a plain edit of its own case file mid-block, and a block that stops to ask proves nothing.</li>
+<li><strong>Approve commands as they come, and allow the build loop once.</strong> Avoid a blanket <code>uip</code> allow rule, since it also covers destructive commands. Read/list prefixes are fine to approve permanently. Before block 3, allow the loop your agent repeats in every block (pack, publish, deploy, upload) and edits to your seat's own <code>caseplan.case</code> and <code>sdd.md</code>. A block that stops to ask proves nothing.</li>
 <li><strong>Keep secrets out of prompts and project files.</strong> Credentials belong in a secret store, never in the conversation.</li>
 <li><strong>Review before you deploy.</strong> A coding agent does not validate the compliance of generated code; that stays your job.</li>
 </ul>
-<p>Some agents run commands in isolated environments and may not see your real session. If <code>uip login status</code> works in your terminal but the agent says otherwise, its sandbox is in the way: step 5.</p>
 </div>
 <h2 id="read-more">Read more<a class="headerlink" href="#read-more" title="Permanent link">&para;</a></h2>
 <table>

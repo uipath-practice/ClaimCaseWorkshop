@@ -1460,7 +1460,6 @@
 </ul>
 <h2 id="what-the-agent-will-review">What the agent will review<a class="headerlink" href="#what-the-agent-will-review" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>One create, from a file.</strong> Update takes a different body shape from the one <code>get</code> returns, so the natural read-edit-write loop does not work here. Creating fresh from a schema file is one call and no repair.</li>
 <li><strong>Two budgets, and they are not the same number.</strong> JSON columns hold 10,000 characters, and every producer budgets 8,000 in its prompt; that headroom is part of the contract. Separately, every <em>consumer's</em> summed inputs must stay under the platform's cap on serialized arguments. Your SDD already states both as arithmetic; this is where the numbers become real.</li>
 <li><strong>The connection is shared, and that's deliberate.</strong> Authorizing a Data Fabric connection is an interactive OAuth consent. One shared connection serves every seat.</li>
 </ul>

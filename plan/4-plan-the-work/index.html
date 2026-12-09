@@ -1441,7 +1441,7 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>You have a design that says what the solution is. Turn it into the order things get built in.
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Write the task list from <span class="sb">`sdd.md`</span> into <span class="sb">`tasks.md`</span> at the folder's root yourself: what gets built, in what order, by which skill, and where you stop to check. The planner designs; it does not write this list. If it offers a genome instead, decline: this exercise is built one block at a time from <span class="sb">`tasks.md`</span>.
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Write the task list from <span class="sb">`sdd.md`</span> into <span class="sb">`tasks.md`</span> at the folder's root yourself: what gets built, in what order, by which skill, and where you stop to check. The planner designs; it does not write this list.
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Guidelines:
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">-</span><span class="w"> </span>Nothing binds to something unbuilt. Whatever is referenced by name comes first: the models, the automations, the claim entity, the solution the case and the Agents live in, the review app.
@@ -1471,7 +1471,7 @@
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Where UiPath is going: the genome</p>
-<p>Handed a finished SDD, the planner skill now offers to write a <strong>genome</strong>: a build specification that restates the design for a coding agent, adds numbered acceptance criteria and configuration questions, and is carried out by a separate genome skill in one run. This workshop keeps <code>tasks.md</code>, because each block is proven on the platform before the next one starts, and a genome build runs every component at once and stops before anything is deployed. Decline the genome when the planner offers it.</p>
+<p>The planner can also write a <strong>genome</strong>: one build specification with numbered acceptance criteria, carried out by a genome skill in a single run. This workshop keeps <code>tasks.md</code>, because each block is proven on the platform before the next one starts.</p>
 </div>
 <h2 id="review-the-plan">Review the plan<a class="headerlink" href="#review-the-plan" title="Permanent link">&para;</a></h2>
 <p>Read it top to bottom once and ask two questions:</p>
@@ -1492,7 +1492,7 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>   blocked-by: T1
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>   Validate: `check_extraction_keys.py` reports every design path resolved…
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Task T3 — uipath-platform — Create the claim entity ClaimCase_&lt;seat&gt; in the seat folder
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Task T3 — uipath-platform — Create the claim entity ClaimCase&lt;seat&gt; in the seat folder
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>   blocked-by: none
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>   Validate: the read-back schema matches `sdd.md` *Case Entity* on all 36 columns and their types
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
