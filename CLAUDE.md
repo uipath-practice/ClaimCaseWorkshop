@@ -130,9 +130,7 @@ Read the relevant file before creating or reviewing content:
   with your own `mkdocs.local.yml`: it is gitignored, so each maintainer keeps
   a copy that adds the draft pages to the nav. `/publish-exercise` promotes a
   page when ready. No section is in draft right now.
-- **Never remove sections, paragraphs, or explanatory text** when editing.
-  Rephrase, don't delete. A closer that only restates its paragraph is
-  redundant, not explanatory (`Master/Language.md`).
+- **Don't lose explanation when rephrasing.** Remove text only when it is wrong, or when its home is elsewhere (PDD, contracts, seed cookbooks) — then link to that home if a reader needs the pointer; an obvious one can go unsaid. A closer that only restates its paragraph is redundant, not explanatory (`Master/Language.md`).
 - Stub pages carry an HTML draft marker and a "Planned content" bullet list —
   the approved structure. A content pass replaces the bullets, keeps the scope.
 - Run `mkdocs build --strict` before committing: a missing include or a broken

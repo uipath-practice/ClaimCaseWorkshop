@@ -23,9 +23,6 @@ Steps:
 - **Routing, not re-description.** Each task names which skill builds it and which `sdd.md` sections to read, and nothing more. A task that re-explains the architecture is a second copy of the design; two copies of one fact always end up disagreeing.
 - **A check after every creation.** Every generating task carries a `Validate:` step, and a test task sits before anything deploys. The plan carries the discipline the build will be too busy for.
 
-!!! info "Where UiPath is going: the genome"
-    The planner can also write a **genome**: one build specification with numbered acceptance criteria, carried out by a genome skill in a single run. This workshop keeps `tasks.md`, because each block is proven on the platform before the next one starts.
-
 ## Review the plan
 
 Read it top to bottom once and ask two questions:
@@ -37,9 +34,9 @@ One more habit this file carries: each later block sets the `Status:` line of th
 
 ## Proof
 
-Evidence from a real run of this block: 33 tasks, every one carrying a `Validate:` line, and no dependency pointing down the list. The first ten:
+From a real run of this block: every task carries a `Validate:` line, and no dependency points down the list. The first four:
 
-??? example "tasks.md: the first ten tasks (expand)"
+??? example "tasks.md: the first four tasks (expand)"
 
     ```text
     Task T1 — uipath-ixp — Adopt the shared IXP project and capture two live extraction payloads
@@ -57,35 +54,6 @@ Evidence from a real run of this block: 33 tasks, every one carrying a `Validate
     Task T4 — uipath-platform — Prove the claim record round-trips, then delete the probe row
        blocked-by: T3
        Validate: all four values read back unchanged and the probe row is gone
-
-    Task T5 — uipath-solution — Initialise the solution before the first project
-       blocked-by: none
-       Validate: `uip solution restore` succeeds against the empty solution
-
-    Task T6 — uipath-agents — Build EligibilityScreening
-       blocked-by: T2, T5
-       Validate: the agent builds and publishes inside the solution, and one invocation on a real claim…
-
-    Task T7 — uipath-agents — Build AssessmentReportValidation
-       blocked-by: T2, T5
-       Validate: the agent builds and publishes inside the solution, and one invocation returns all three…
-
-    Task T8 — uipath-agents — Build CoverageAnalysis
-       blocked-by: T2, T5
-       Validate: the agent builds and publishes inside the solution, and one invocation returns both envelopes…
-
-    Task T9 — uipath-agents — Build SettlementCalculation
-       blocked-by: T2, T5
-       Validate: the agent builds and publishes inside the solution, and the canonical claim in `sdd.md`…
-
-    Task T10 — uipath-agents — Build CredibilityAssessment
-       blocked-by: T2, T5
-       Validate: the agent builds and publishes inside the solution, and one invocation returns four reads…
     ```
 
-In the shape of the list, the extraction and the entity are leaves (`blocked-by: none`), every agent waits on the confirmed keys and the solution shell, and each task ends with the check that proves it, so the list runs top to bottom, from the leaves to the case to the screens.
-
-And the agent's own closing report of the block, with the whole plan routed block by block to the skill that builds it. Its last words show it stopped at the boundary rather than rolling into 3a:
-
-![The agent's block-2 report: 33 tasks routed by skill per block, stopping before 3a](4-plan-the-work.images/plan-outcome-tasks-by-skill-W.png){ .screenshot width="900" }
-
+In the shape of the list, the extraction and the entity are leaves (`blocked-by: none`), every agent later waits on the confirmed keys and the solution shell, and each task ends with the check that proves it, so the list runs top to bottom, from the leaves to the case to the screens.

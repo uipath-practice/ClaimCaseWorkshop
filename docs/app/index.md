@@ -19,5 +19,3 @@ A reviewer's screen with a claims list bolted on is the wrong thing, and so is a
 | Step                                                   | What it covers                                                                                                                           |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | [1. Build the Process App](1-build-the-process-app.md) | Block 6, a standalone **Coded Web App**: the portfolio dashboard, a searchable claims list, and one claim on the Action App's own screen |
-
-This is the section's first lesson. More join it as they are proven.

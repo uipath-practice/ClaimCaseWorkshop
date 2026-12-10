@@ -11,13 +11,7 @@ It comes after the hand-over for a reason. This app **reads what every other blo
 
 ## Decided for us
 
-- **The three screens and the data inventory**: `6-process-app/layout.md` fixes a dashboard, a claims list and one claim. It also fixes what each screen may draw on: which columns of the record serve the portfolio, and what the case adds. The two mocks in `6-process-app/mocks/` fix the *intent*, not a pixel.
-- **The record is the single source of the claim.** The case exposes no task payloads, so the record's header columns are the only thing a portfolio can count, filter and sort, and its payload columns are the claim screen. The case adds only what the record cannot know: each stage's status and SLA.
-- **The currency rule** (`PDD.md` A2). Six countries, six currencies, no conversion anywhere in the process. Count claims freely; sum amounts per currency or not at all. A portfolio total in one currency is a number nobody can act on.
-- **The vocabulary is your own case's.** Status words, stage names and SLAs are read from the record and the case, never typed into the app. A list typed in drifts the first time either changes.
-- **A decision goes through the task, never the record.** From the claim page a handler completes the same Action Center task the case raised, with `contracts/review-task.md`'s payload, and the case writes the record, the same path as a decision made in Action Center. That keeps one writer, one shape and one audit trail, which is why the shared registration carries a task scope and **no** record-write scope.
-- **Re-use the Action App's claim view.** The claim screen is the one you built at 3f, imported from its source (one claim view, two deployables), with the decision controls shown only while a gate task is open for that claim.
-- **The visuals are yours**: which figures earn a card, which distributions earn a chart, the layout, the refresh. [Taste is still a requirement you have to state](../build/6-build-the-review-screens.md#decided-for-us).
+`6-process-app/layout.md` fixes the three screens and what each may draw on; the record is the single source of the claim, and the case adds only each stage's status and SLA. A decision goes through the gate task, never the record, so there is one writer and one audit trail. The visuals are yours: [taste is still a requirement you have to state](../build/6-build-the-review-screens.md#decided-for-us).
 
 ## The prompt
 
@@ -27,16 +21,10 @@ It comes after the hand-over for a reason. This app **reads what every other blo
 
 Steps:
 
-- [x] Read `PDD.md` §11, `6-process-app/layout.md`, `contracts/claim-entity.md`, `contracts/review-task.md` and `CONFIG.md`'s shared registration; load the uipath-coded-apps skill (its web-app path)
-- [x] Write `6-process-app/design.md` **before building**: each screen, what it shows and from which column or call, and the map from your record's status words to the labels a handler reads
-- [x] Read the record schema and your own rows: the status vocabulary your case actually wrote, and which columns an in-flight claim does not have yet
-- [x] Scaffold the Coded Web App at `Build/property-claims-<seat>/`; set its scopes to exactly the shared registration's list, no more
-- [x] Share the claim view from `Build/claim-review-<seat>/src` by an alias (one source, two deployables) and take its stylesheet with it
-- [x] Read the whole record set with a cursor loop; hydrate each pending task and join it to its claim on `claimId`
-- [x] Build the three screens against your own records; serve locally; reconcile every dashboard figure against `uip df records list` before the first publish
-- [x] Wire the in-app decision: complete the claim's own pending task with the contract's payload: outcome, outputs, the three identifiers replayed
-- [x] Prove the bundle ships no fixtures and no localhost; `npm run build` → `uip codedapp pack` → `publish` (a Web app, no `-t Action`) → `deploy --folder-key <your seat folder> --client-id <the shared registration>`
-- [x] Start a fresh claim per gate so a live task waits for the in-app decision; update `PROGRESS.md`
+- [x] Write a short design in the block's folder **before building**: each screen, its data source, and how status words become labels a handler reads
+- [x] Re-use the claim screen from the review app (one claim view, two apps), with decision controls only while a gate task is open for that claim
+- [x] Build against your own records; serve locally and prove the dashboard's counts match the records before the first publish
+- [x] Publish and deploy the app; leave a fresh claim waiting at each gate for your checks
 
 ## Your checks, on the deployed URL
 
@@ -72,6 +60,6 @@ Read the screens the way a team lead would:
 ## What you learn about driving the agent
 
 - **Three sources, and what each can say.** The record: business fields and the analysis payloads, everything a portfolio can count, filter and drill into. The case: each stage's status and SLA, which the record cannot know. The tasks: who is waiting, at which gate, since when. Every figure on the screen has exactly one of these behind it; make the agent name it.
-- **Completing a task replaces its payload.** Every writer replaces the whole payload, so the outcome, the outputs *and* the three identifiers go back together, because a completed task must still know its claim. [The same fact shaped the Action App](../build/6-build-the-review-screens.md#what-the-agent-will-review); here it decides what the app sends.
+- **Completing a task replaces its payload.** Every writer replaces the whole payload, so the outcome, the outputs *and* the three identifiers go back together, because a completed task must still know its claim. Here it decides what the app sends.
 
 If something goes wrong, your agent reads `6-process-app/cookbook.md`.

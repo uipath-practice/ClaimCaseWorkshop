@@ -14,13 +14,7 @@ Steps:
 
 - [x] Check `uip login status` and the solution status
 - [x] Read the low-code agent reference files from the skill
-- [x] Build the **EligibilityScreening** agent (BR-01–BR-05)
-- [x] Build the **AssessmentReportValidation** agent (BR-06–BR-09)
-- [x] Build the **CoverageAnalysis** agent (BR-10–BR-16)
-- [x] Build the **SettlementCalculation** agent (BR-20–BR-29)
-- [x] Build the **CredibilityAssessment** agent (BR-30–BR-33)
-- [x] Build the **DecisionRecommendation** agent (BR-40–BR-45, BR-60–BR-62)
-- [x] Build the **ClaimantCorrespondence** agent (BR-50–BR-53)
+- [x] Build the seven Agents, each owning the rules `contracts/components.md` gives it
 - [x] Test each agent with `uip agent debug`
 - [x] Upload the solution to Studio Web
 - [x] Update `PROGRESS.md`
@@ -30,10 +24,6 @@ Steps:
 - **A prompt governs what an agent *reports*, never what it concludes.** Whether a claim reaches a human is a **case condition** over the outputs these Agents emit (a flag count, a risk level, a net payable), never a sentence in a prompt. 
 - **A typed output field beats a paragraph of prompt.** When a payload must contain a fact, we declare it as a field in the output schema. A model fills a declared field reliably; prose asking it to be careful competes with every other sentence.
 - **One concern, one owner.** An Agent may cite another's finding as evidence; it may never re-raise it as its own. The reviewer sees every finding at once, and one problem reported by three Agents reads as three problems.
-- **PDF documents reach an Agent as job attachments, never as extracted text.** A policy's meaning lives in clause wording that flattening loses. Agents carry the built-in document reader for exactly this reason. 
-- **Field order is part of the prompt.** A model writes its output in order, so the fields that constrain a verdict come before the verdict. Rewording rarely fixes an agent that stops at the first rule; moving the constraining field first does.
-- **Never end in an error.** An agent that cannot read an input still returns every field, with `-1` for a figure it could not read, so the claim reaches a person instead of faulting the case.
-- **Text a person reads is plain.** Reasons and letters carry no field names, no JSON and no em dashes, and amounts carry thousands separators.
 
 ## The gate
 
@@ -57,83 +47,79 @@ Each of the seven runs on a real claim and answers per its rules; the solution i
 
 ## What an Agent hands back
 
-A typed output field beats a paragraph of prompt, and this is what that means in practice. Here are three real envelopes from real claims: what the case actually routes on, and what "found nothing" looks like when it is a real, populated answer.
+A typed output field beats a paragraph of prompt. Each Agent returns one JSON envelope with the evidence it read, plus a few scalars the **case** routes on. Three real envelopes from generated claims follow. Your field names will differ: your design names them, and `contracts/components.md` in the seed says what each Agent owns.
 
 === "EligibilityScreening · clean"
 
-    **What to notice:** "found nothing" is not an absence; it is a populated, typed answer. Every rule has a verdict *and* the evidence it read; BR-03 even explains why a blank State field is correct for Singapore, not a data gap. A clean claim never shows a screen, so this envelope is the only place you ever see restraint working.
+    **What to notice:** "found nothing" is a populated answer, not an empty one. Every check quotes what the claim says and what the policy says, then gives a verdict and a reason. The incident falls on the last day of the policy period, and the check says that day counts. A clean claim never shows a screen, so this envelope is the only place you see restraint working. Each check also comes back as its own scalar (`Pass`/`Fail`), which is what the case's gate reads.
 
     ```json
     {
-      "result": "Pass",
-      "failed": [],
       "checks": [
-        { "id": "BR-01", "name": "Policy status", "result": "Pass",
-          "reason": "Policy quotes 'Payment Status | Current - Paid in Full' and 'Policy Period | 09/08/2025 to 09/08/2026'; loss occurred 2026-08-09, within the paid, in-force period." },
-        { "id": "BR-02", "name": "Identity", "result": "Pass",
-          "reason": "Claimant 'Sarah Chen Wei Ling' matches policyholder 'Sarah Chen Wei Ling' exactly." },
-        { "id": "BR-03", "name": "Address", "result": "Pass",
-          "reason": "Claim address 'Blk 234 Toa Payoh Lorong 1, #12-456, Singapore, 310234' matches policy's insured address exactly; missing State field reflects Singapore having none, not a data gap." },
-        { "id": "BR-04", "name": "Coverage period", "result": "Pass",
-          "reason": "Incident date 2026-08-09 falls within policy period 2025-08-09 to 2026-08-09 inclusive." },
-        { "id": "BR-05", "name": "Filing deadline", "result": "Pass",
-          "reason": "Incident 2026-08-09 to submission 2026-08-11 is 2 calendar days, well within the 60-day deadline." }
+        { "check": "Policy status", "claimSays": "Date of loss 2026-11-19",
+          "policySays": "Current - Paid in Full", "result": "Pass",
+          "reason": "The payment status is Current - Paid in Full, so the policy was in force on the day of loss." },
+        { "check": "Identity", "claimSays": "Sarah Chen Wei Ling",
+          "policySays": "Sarah Chen Wei Ling", "result": "Pass",
+          "reason": "The claimant has the same name as the only named insured on the policy." },
+        { "check": "Address", "claimSays": "Blk 234 Toa Payoh Lorong 1, #12-456, Singapore 310234",
+          "policySays": "Blk 234 Toa Payoh Lorong 1, #12-456, Singapore, 310234", "result": "Pass",
+          "reason": "The block, unit and postcode match exactly, so the claim and the policy describe the same address." },
+        { "check": "Coverage period", "claimSays": "Incident date 2026-11-19",
+          "policySays": "2025-11-19 to 2026-11-19", "result": "Pass",
+          "reason": "The incident date falls on the last day of the policy period, which is included." },
+        { "check": "Filing deadline", "claimSays": "Incident 2026-11-19, submitted 2026-11-24, 5 calendar days",
+          "policySays": "60 calendar days", "result": "Pass",
+          "reason": "The claim was submitted 5 days after the incident, which is within the 60 day limit." }
+      ],
+      "observations": [
+        "The form gives the time as approximately 5:45 AM, while the description says the claimant noticed the water in the evening. This is a difference in wording and does not affect any screening check."
       ]
     }
     ```
 
-=== "SettlementCalculation · flagged"
+=== "SettlementCalculation · aggregate bound"
 
-    **What to notice:** the agent shows its arithmetic and names the evidence. The annual aggregate is **Bound**, the remainder and the prior claim that consumed it are stated, and the cap it forces is shown line by line. `aggregateStatus` and the capped `netPayable` are exactly the scalars the **case** routes on.
+    **What to notice:** the arithmetic is shown in order, and the evidence is named. An earlier claim in the same policy period already used 110,000 of the 125,000 annual aggregate, so only 15,000 of the 16,600 covered total can be paid. The deductible comes off after that cap, once. `aggregate.bound` and `netPayable` also come back as scalars, and the case sends any bound aggregate to a person.
 
     ```js
-    // settlementJson — the ledger
     {
-      "currency": "AUD",
-      "basis": "replacement cost",
-      "arithmetic": {
-        "dwellingCapped": 28500, "otherStructuresCapped": 3200, "personalPropertyCapped": 3800,
-        "base": 35500, "deductible": 5000, "afterDeductible": 30500,
-        "lossOfUseCapped": 0, "netPayable": 30500
-      },
+      "currency": "SGD", "basis": "Replacement cost",
       "lines": [
-        { "item": "Roof - Main House", "section": "Dwelling", "claimed": 18500,
-          "assessorEstimate": 19696.47, "covered": true, "capApplied": "none", "payable": 18500 },
-        { "item": "Gutters - Main House", "section": "Dwelling", "claimed": 4800,
-          "assessorEstimate": 5487.80, "covered": true, "capApplied": "none", "payable": 4800 }
-        /* … 3 more lines */
-      ]
-    }
-
-    // payoutChecksJson — the check that carries the evidence
-    {
-      "aggregateStatus": "Bound",
-      "aggregateRemainder": 27796,
-      "priorClaimsTotal": 159704,
-      "reasonablenessFlag": false,
-      "claimedTotal": 35500, "assessedTotal": 37485.98, "ratio": 0.947,
-      "capsApplied": [
-        { "line": "Personal Property section",
-          "cap": "annual aggregate (187500, prior claim CLM-2026-527352 paid 159704, remainder 27796)",
-          "from": 35500, "to": 30500 }
+        { "no": 1, "item": "Ceiling panels and plaster", "section": "Dwelling",
+          "claimed": 4500, "assessorEstimate": 4873, "cap": -1, "payable": 4500, "boundBy": "" },
+        { "no": 4, "item": "Laptop and bedside lamp", "section": "Personal property",
+          "claimed": 2100, "assessorEstimate": 1849, "cap": 5000, "payable": 2100, "boundBy": "" }
+        /* … 2 more lines */
       ],
-      "notes": "Aggregate remainder (27796) is below combined base (35500), so aggregate binds: effective covered base reduced to 27796 before deductible. Claimed total is below assessed total, no reasonableness flag. Deductible 5000 applied once to base."
+      "coveredTotalBeforeAggregate": 16600,
+      "aggregate": { "priorClaims": [{ "claimId": "PCL-PRIOR-01", "paid": 110000 }],
+                     "priorPaid": 110000, "remaining": 15000, "bound": true, "historyStatus": "available" },
+      "coveredTotalAfterCaps": 15000, "deductibleApplied": 2500, "lossOfUsePayable": 0,
+      "netPayable": 12500,
+      "capsThatBound": [ "The annual aggregate of 125,000.00 SGD binds: 110,000.00 SGD was already paid this policy period, so only 15,000.00 SGD remained against a covered total of 16,600.00 SGD." ],
+      "reasonableness": { "claimedTotal": 16600, "assessedTotal": 15774, "ratio": 1.05, "flagged": false }
     }
     ```
 
-=== "AssessmentReportValidation · flagged"
+=== "AssessmentReportValidation · unusable"
 
-    **What to notice:** `conclusion: "Escalate"` is the routing scalar, and `contradictions[]` carries **both statements, verbatim**, so the human sees exactly what conflicts without re-reading the report. The claim reaches the adjuster with the reason already assembled.
+    **What to notice:** this claim was sent another claim's assessor report. The Agent compares the three things that tie a report to a claim and quotes both sides of each. Because the report belongs elsewhere, it says it did not rely on the report's prices. `conclusion` is the routing scalar: `Unusable` sends the claim to a person to get the right report, with the reason already written.
 
     ```json
     {
-      "conclusion": "Escalate",
-      "belongsToThisClaim": true,
-      "missing": [],
-      "contradictions": [
-        "'The overall structural integrity of the property was not affected by the incident.' vs 'Physical damage to the property includes compromised door frames, damaged locking mechanisms, and broken window glass at the entry point.'"
+      "belongsToClaim": [
+        { "element": "claim reference", "report": "PCL-7710309", "claim": "PCL-7710301", "matches": false },
+        { "element": "property", "report": "Flat 12A, Block 7, Mei Foo Sun Chuen, 33 Broadway, Lai Chi Kok, Kowloon",
+          "claim": "Blk 234 Toa Payoh Lorong 1, #12-456, Singapore 310234", "matches": false },
+        { "element": "incident date", "report": "2026-10-29", "claim": "2026-11-19", "matches": false }
       ],
-      "claimedItemsPriced": true,
-      "notes": "Report matches claim PCL-5662627, property, and incident date; all claimed items priced. However, an internal contradiction exists regarding whether structural integrity was affected, requiring escalation for clarification."
+      "missingElements": [], "contradictions": [], "unpricedClaimedItems": [],
+      "observations": [
+        "The report is in HKD and describes a bathroom pipe loss in Kowloon, while the claim is in SGD for a Toa Payoh ceiling leak.",
+        "Because the report is for another claim, its priced items were not matched to the claimed items and the completeness, consistency and pricing checks were not relied on."
+      ],
+      "conclusion": "Unusable",
+      "reason": "The report names a different claim reference, a different property and a different incident date from this claim, so it was prepared for another claim. It must go to a person to obtain the correct assessor's report."
     }
     ```

@@ -13,7 +13,7 @@ As *The Work That Remains* puts it, strip out the exceptions and judgement calls
 
 ## What arrives with a claim
 
-There are three documents, and only one of them is a form:
+There are three documents, and only one of them is a form, plus one lookup:
 
 | Document             | Structure                                                     | What it carries                                                                                                         |
 | -------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -88,8 +88,9 @@ The exercise's test claims are generated, and a generated claim can carry a plan
 | Screening | The claim and policy addresses differ by a real digit, not by formatting |
 | Screening | The loss happened outside the policy period |
 | Screening | The claim was filed after the deadline, sometimes with a documented excuse, which is a caveat, not a failure |
-| Review | Every figure sits 30–45% above the assessor's independent estimate |
+| Review | Every figure sits 25–40% above the assessor's independent estimate |
 | Review | The incident type on the form isn't the cause the assessor determined, even when both are covered |
+| Review | The form blames a sudden storm for the roof; the assessor finds a covering at the end of its life, corroded fixings and old patches: wear and tear, which the policy excludes |
 | Review | The claimant's own account contradicts the cause they're claiming. Nothing is missing or malformed; only something that reads both and understands them can see it |
 | Review | An earlier claim this period ate most of the annual aggregate. The claim itself is spotless; the problem isn't in its documents at all |
 | Review | The claims history is unreadable, and that must be flagged, never treated as "no prior claims" |

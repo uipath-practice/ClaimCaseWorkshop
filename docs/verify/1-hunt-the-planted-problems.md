@@ -11,7 +11,6 @@ The PDD's §13.2 lists what can be wrong with a claim; §1.3 says what success m
 Steps:
 
 - [x] Run **six clean claims** first, across claimant profiles: all settle in full, no task ever raised
-- [x] Read the answer key by probe: one standalone generator call per injector id
 - [x] Aim **one run per planted problem**: matching fail scenario + pinned discrepancy id
 - [x] Confirm the pin landed before treating the run as evidence
 - [x] **Record per problem**: which Agent caught it, which gate task showed it
@@ -37,10 +36,6 @@ The generator takes four dials, and this is where they matter:
 
 A scenario does not guarantee a route; a pinned id does. The `auto-settle` scenario *suppresses* a pin entirely, so aim with the matching fail scenario plus the exact id. Then read the claim's own answer key to confirm the pin landed **before** treating the run as evidence.
 
-## Read the key by probe
-
-Once sanctioned, the cheapest authoritative read is one standalone generator call per injector id: seconds each, no case instance, no Agent spend. That yields the full *injector → owning check → gate → letter wording* map before any campaign run. Read it as a record of what was **injected**, never of what the arithmetic must produce: a planted problem your rules correctly neutralize reads as a miss and is the build being right; a failure no injector plants is a false positive by construction.
-
 ## What to establish
 
 - **Each problem caught by the Agent that owns it**, stopping the claim at the right gate, not caught by something else and not caught twice. One problem reported by three Agents reads to a reviewer as three problems.
@@ -56,36 +51,27 @@ Then check the build against the **design**, not just the process: enumerate eve
 
 ## Proof
 
-Evidence from a real run of this block, one row per planted problem in the aimed campaign:
+A finished Verify has a scorecard with one row per planted problem: which component caught it and which gate task showed it to a human, and every clean claim beside it, settled untouched. Evidence from a real run of this block:
 
-??? example "The results table: nine injectors against the answer key (expand)"
+??? example "The results table: eleven planted problems against the answer key (expand)"
 
-    | Injector | Owner per the key | Caught by | Gate |
+    | Planted problem | Rule | Caught by, alone | Gate a person saw |
     |---|---|---|---|
-    | ELIG_POLICY_LAPSED (BR-01) | EligibilityScreening | ✓ BR-01 policy status | H1 → Refuse |
-    | ELIG_IDENTITY_MISMATCH (BR-02) | EligibilityScreening | ✓ BR-02 identity | H1 → Refuse |
-    | ELIG_ADDRESS_MISMATCH (BR-03) | EligibilityScreening | ✓ BR-03 address | H1 → Refuse |
-    | ELIG_COVERAGE_PERIOD (BR-04) | EligibilityScreening | ✓ BR-04 coverage period | H1 → Refuse |
-    | ELIG_LATE_FILING (BR-05) | EligibilityScreening | ✓ BR-05 filing deadline | H1 → Refuse |
-    | REVIEW_CAUSE_MISMATCH (BR-15) | CoverageAnalysis | ✓ BR-15 peril classification | H2 → Approve |
-    | REVIEW_NARRATIVE_CONTRADICTION (BR-30) | CredibilityAssessment | AssessmentReportValidation — BR-08 *(see below)* | H2 → Approve |
-    | REVIEW_PRIOR_CLAIM_EROSION (BR-24) | SettlementCalculation | ✓ BR-24 aggregate bound, remainder quoted | H2 → Approve |
-    | REVIEW_AMOUNT_INFLATION (BR-29/41) | SettlementCalculation | ✓ BR-29 ratio 1.2575 | H2 → Approve |
+    | ELIG_POLICY_LAPSED | BR-01 | EligibilityScreening: Policy status fails | H1 Eligibility review |
+    | ELIG_IDENTITY_MISMATCH | BR-02 | EligibilityScreening: Identity fails | H1 |
+    | ELIG_ADDRESS_MISMATCH | BR-03 | EligibilityScreening: Address fails | H1 |
+    | ELIG_COVERAGE_PERIOD | BR-04 | EligibilityScreening: Coverage period fails | H1 |
+    | ELIG_LATE_FILING | BR-05 | EligibilityScreening: Filing deadline fails | H1 |
+    | REVIEW_LATE_WITH_JUSTIFICATION | BR-05 | EligibilityScreening: late with justification, escalated | H2 Claim review |
+    | REVIEW_AMOUNT_INFLATION | BR-29 / BR-41 | the case's payout condition: claimed vs assessed gap | H2 |
+    | REVIEW_CAUSE_MISMATCH | BR-17 | CoverageAnalysis: every item excluded as wear and tear, peril fails | H2 |
+    | REVIEW_NARRATIVE_CONTRADICTION | BR-30 | CredibilityAssessment: High risk, the sentence quoted | H2 |
+    | REVIEW_PRIOR_CLAIM_EROSION | BR-24 | SettlementCalculation: aggregate bound, the earlier claim named | H2 |
+    | REVIEW_HISTORY_UNAVAILABLE | B-05 | SettlementCalculation: history unavailable, nothing assumed | H2 |
 
-    All nine reached a human, and none slipped past without a gate task.
+    All eleven stopped at the gate the key expects, each caught by its owner alone.
 
-**The narrative-contradiction row is the exercise working, not failing.** The key names CredibilityAssessment (BR-30) as owner, but the injector wrote the contradiction into the *assessor report*, and BR-30 is explicitly about the claimant's *own account*. AssessmentReportValidation caught it under BR-08, quoting both statements; CredibilityAssessment abstained and said why. The claim stopped at the right gate with the right evidence (detection met on substance), and the owner-label disagreement between the key and the PDD was **logged as a finding rather than silently absorbed**.
+**One row is caught by the case, not an Agent.** Amount inflation is arithmetic: claimed total against assessed total. The run moved that comparison out of a prompt and into a case condition, where it cannot over- or under-fire. Derive what you can compute, and leave judgement to the Agents.
 
-**Restraint, measured.** The canonical clean claim settled untouched five times out of five, to the cent. Two of those runs were on *identical documents* (same profile, same seed), and every figure matched, so the reproducibility test passed on agent variance alone. Two clean claims escalated *correctly*: their assessor reports never became usable, and a claim with no independent assessment is not a claim with nothing wrong. And two were falsely escalated, both on one profile, both by a judgement check inventing a conflict its own evidence contradicts, so the false-escalation target was **honestly missed**. The lesson from that run is to **derive what you can compute**: every arithmetic check it moved into a case condition never over- or under-fired again. Accept that what remains judgement will occasionally cost a human review.
+**Restraint, measured.** Every clean claim in the scored batch settled with no task, and none of the clean claims across the whole block was referred. Two claims generated from the same profile and seed matched on every one of their 70 figures, so the reproducibility test passed on agent variance alone. Every letter named what its decision turned on.
 
-And the run's own checkers, written during this block, closing it out:
-
-```console
-$ python3 4-verify/check_letters.py
-256 check(s), 0 failure(s), 19 skipped
-WHAT THE CLAIMANT WAS TOLD MATCHES WHAT HAPPENED, on every claim checked
-$ python3 4-verify/check_conformance.py
-434 checks: 434 Implemented, 0 Missing, 0 Mismatch, 0 Extra
-```
-
-Per problem: which Agent caught it and which task showed it to a human. And every clean claim in, settled, untouched.

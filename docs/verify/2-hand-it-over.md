@@ -13,8 +13,8 @@ Steps:
 - [x] Pin in `PROGRESS.md`: deployment name, package name + version, both folder keys, the case release key (never the rotating operation Key), the app's deployed version
 - [x] Check what travelled: case + seven Agents inside the `.uipx`, app deployed beside it, no hand-deployed stand-ins; a read, not a redeploy
 - [x] Bring `sdd.md` to as-built: an As Built section, Design Feedback + Action Required rows for what verify fixed in the case
-- [x] Close every task in `tasks.md` (done, or says why not); final solution upload
-- [x] Write the operator runbook: prerequisites, deploy and promotion, known-broken with the change each needs, what to do when a claim faults
+- [x] Close every task in `tasks.md` except the process app's (done, or says why not); final solution upload
+- [x] Write the operator runbook, opening with the last Verify scorecard: prerequisites, deploy and promotion, known-broken with the change each needs, what to do when a claim faults
 - [x] Close `PROGRESS.md` with the state of the seat
 
 ## What to review
@@ -32,9 +32,3 @@ Steps:
 <!-- screenshot: Studio Web showing the solution that is running — version matching the pinned one in PROGRESS.md -->
 
 The deployed version is the one you packed; `sdd.md` describes what runs; every task is closed; the runbook exists. Someone you have never met could redeploy this tomorrow.
-
-??? example "What a finished handover sounds like: an agent's final report, from a real run (expand)"
-
-    Everything this page asks for, in the agent's own closing words. The pins table marks which key **does not rotate** and calls out the one that does as *not pinned*, by name; the package was **read back, never redeployed**, byte-identical to disk; the as-built SDD corrected its own design-stage claim "in place, as a correction"; the runbook is "260 lines for someone who was never here," every command in it executed first; and the task list closes honestly: *"ticking alone would have been dishonest, so eight carry a Deviation line."*
-
-    ![The agent's final block-5 report: the pinned solution version table, the read-back verification, the as-built SDD changes, the runbook and the honestly-closed task list](2-hand-it-over.images/handover-final-report-W.png){ .screenshot width="900" }

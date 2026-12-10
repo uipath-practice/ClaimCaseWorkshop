@@ -26,7 +26,6 @@ flowchart TD
   APP -->|"decision & <br> comment<br><br>"| CASE
   APP -->|"reads the claim <br>by record id"| REC
   CASE -->|"logs every letter"| CORR[("Correspondence<br/>DF Entity")]
-  CASE -->|"authorised<br>amount"| SET["Settlements<br/><i>plumbing</i>"]
 ```
 
 | Block | Produces                                                        | Consumed by                                                                                                   |
