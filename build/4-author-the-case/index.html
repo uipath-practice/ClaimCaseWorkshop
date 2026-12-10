@@ -1481,7 +1481,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Generate the case plan from <code>sdd.md</code> with the generator the cookbook names, and close what it leaves open</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Put every fix to the generated plan in one regeneration script; nothing is edited by hand</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Fix the shapes <code>check_caseplan.py</code> names</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Validate: <code>uip maestro case validate --strict --sdd sdd.md</code> + <code>check_caseplan.py</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Validate: <code>check_caseplan.py</code>, then <code>uip maestro case validate --strict --sdd sdd.md</code></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Upload the solution to Studio Web</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Update <code>PROGRESS.md</code></li>
 </ul>
@@ -1495,18 +1495,18 @@
 <p class="admonition-title">When the task is larger than the context</p>
 <p>This is the largest build in the workshop, so context size matters more than ever. Models differ in window size and in how they behave as the window fills: some compensate for smaller windows remarkably well. Four habits fit a large task into any window:</p>
 <ul>
-<li>write as you go (compaction preserves only what is already written) </li>
+<li>write as you go (compaction preserves only what is already written)</li>
 <li>names and keys into <code>PROGRESS.md</code> the moment they exist (post-compact can read it)</li>
-<li>self-contained pieces delegated to a subagent (the app, in this block) </li>
+<li>self-contained pieces delegated to a subagent</li>
 <li>clear and resume from files</li>
 </ul>
 <p>There will always be tasks larger than the largest context of the day; the craft is working so the limit doesn't matter.</p>
 </div>
 <h2 id="the-gates">The gates<a class="headerlink" href="#the-gates" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uip<span class="w"> </span>maestro<span class="w"> </span><span class="k">case</span><span class="w"> </span>validate<span class="w"> </span>&lt;path-to&gt;/caseplan.case<span class="w"> </span>--strict<span class="w"> </span>--sdd<span class="w"> </span>sdd.md
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python3<span class="w"> </span>3d-case/check_caseplan.py<span class="w"> </span>&lt;path-to&gt;/caseplan.case
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>3d-case/check_caseplan.py<span class="w"> </span>&lt;path-to&gt;/caseplan.case
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uip<span class="w"> </span>maestro<span class="w"> </span><span class="k">case</span><span class="w"> </span>validate<span class="w"> </span>&lt;path-to&gt;/caseplan.case<span class="w"> </span>--strict<span class="w"> </span>--sdd<span class="w"> </span>sdd.md
 </code></pre></div>
-<p>The <strong>strict profile</strong> compares the plan against your own <code>sdd.md</code> and refuses a plain <code>Valid</code>. The shipped checker then catches shapes the validator passes and the runtime rejects, so it runs after every regeneration. Run the script as it ships: reimplementing its rules is not the gate.</p>
+<p>The shipped checker catches shapes the validator passes and the runtime rejects, so it runs after every regeneration. The <strong>strict profile</strong> then compares the plan against your own <code>sdd.md</code> and refuses a plain <code>Valid</code>. Run the script as it ships: reimplementing its rules is not the gate.</p>
 <p>The validator's errors are runtime failures spelled out in advance: a gate you route around does not go away; it fails later, at several minutes per deploy cycle.</p>
 <h2 id="proof">Proof<a class="headerlink" href="#proof" title="Permanent link">&para;</a></h2>
 <p><strong>The diagram is a deliverable.</strong> A case plan a business user cannot follow is a case plan nobody signs. Open it in <strong>Studio Web</strong> and read it as they would.</p>

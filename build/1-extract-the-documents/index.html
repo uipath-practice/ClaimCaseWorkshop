@@ -1465,13 +1465,7 @@
 <ul>
 <li><strong>Why two claims.</strong> One claim proves the fields exist; the second proves the key set does not vary and the damage inventory repeats one row per item, not one blob.</li>
 <li><strong>Keys come from the payload, never from the form's labels.</strong> The model emits <code>TypeOfIncident</code>, not the printed <em>Type of Incident</em>. Every extraction binding downstream is optional-chained, so a wrong key never throws; it silently yields nothing, and the first symptom would be an empty field three blocks from now. That is why this block ends with a checker.</li>
-<li><strong>Confidence has three states</strong>, not two: confident, unconfident, and <em>absent</em>. A threshold rule that special-cases only one of them ends up flagging empty optional fields as data problems.</li>
-<li><strong>Payload sizes are a design input.</strong> About 5,000–5,600 characters per claim, ~500 per damage row, five rows maximum. Your entity columns and agent input budgets are sized against these numbers in the next blocks.</li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">Publishing is not deploying</p>
-<p>The shared model is <em>published</em> and callers pin its version, so it needs no deployment into your folder at all. Two different verbs, two different lifecycles; keeping them apart will matter again at the app block.</p>
-</div>
 <h2 id="the-gate">The gate<a class="headerlink" href="#the-gate" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>3a-extraction/check_extraction_keys.py<span class="w"> </span>&lt;payload.json&gt;
 </code></pre></div>

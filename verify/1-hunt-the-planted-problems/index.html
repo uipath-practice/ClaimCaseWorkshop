@@ -1221,17 +1221,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#read-the-key-by-probe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Read the key by probe
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#what-to-establish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1499,7 +1488,6 @@
 <p>Steps:</p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Run <strong>six clean claims</strong> first, across claimant profiles: all settle in full, no task ever raised</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Read the answer key by probe: one standalone generator call per injector id</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Aim <strong>one run per planted problem</strong>: matching fail scenario + pinned discrepancy id</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Confirm the pin landed before treating the run as evidence</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>Record per problem</strong>: which Agent caught it, which gate task showed it</li>
@@ -1539,8 +1527,6 @@
 </tbody>
 </table>
 <p>A scenario does not guarantee a route; a pinned id does. The <code>auto-settle</code> scenario <em>suppresses</em> a pin entirely, so aim with the matching fail scenario plus the exact id. Then read the claim's own answer key to confirm the pin landed <strong>before</strong> treating the run as evidence.</p>
-<h2 id="read-the-key-by-probe">Read the key by probe<a class="headerlink" href="#read-the-key-by-probe" title="Permanent link">&para;</a></h2>
-<p>Once sanctioned, the cheapest authoritative read is one standalone generator call per injector id: seconds each, no case instance, no Agent spend. That yields the full <em>injector → owning check → gate → letter wording</em> map before any campaign run. Read it as a record of what was <strong>injected</strong>, never of what the arithmetic must produce: a planted problem your rules correctly neutralize reads as a miss and is the build being right; a failure no injector plants is a false positive by construction.</p>
 <h2 id="what-to-establish">What to establish<a class="headerlink" href="#what-to-establish" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Each problem caught by the Agent that owns it</strong>, stopping the claim at the right gate, not caught by something else and not caught twice. One problem reported by three Agents reads to a reviewer as three problems.</li>
@@ -1552,87 +1538,91 @@
 <h2 id="the-conformance-sweep">The conformance sweep<a class="headerlink" href="#the-conformance-sweep" title="Permanent link">&para;</a></h2>
 <p>Then check the build against the <strong>design</strong>, not just the process: enumerate every stage, task, rule, SLA and variable in <code>sdd.md</code> and mark each <strong>Implemented · Missing · Mismatch · Extra</strong>. <em>Extra</em> deserves the hardest look: it is what nobody asked for, no tool reports, and every reviewer pays for later.</p>
 <h2 id="proof">Proof<a class="headerlink" href="#proof" title="Permanent link">&para;</a></h2>
-<p>Evidence from a real run of this block, one row per planted problem in the aimed campaign:</p>
+<p>A finished Verify has a scorecard with one row per planted problem: which component caught it and which gate task showed it to a human, and every clean claim beside it, settled untouched. Evidence from a real run of this block:</p>
 <details class="example">
-<summary>The results table: nine injectors against the answer key (expand)</summary>
+<summary>The results table: eleven planted problems against the answer key (expand)</summary>
 <table>
 <thead>
 <tr>
-<th>Injector</th>
-<th>Owner per the key</th>
-<th>Caught by</th>
-<th>Gate</th>
+<th>Planted problem</th>
+<th>Rule</th>
+<th>Caught by, alone</th>
+<th>Gate a person saw</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ELIG_POLICY_LAPSED (BR-01)</td>
-<td>EligibilityScreening</td>
-<td>✓ BR-01 policy status</td>
-<td>H1 → Refuse</td>
+<td>ELIG_POLICY_LAPSED</td>
+<td>BR-01</td>
+<td>EligibilityScreening: Policy status fails</td>
+<td>H1 Eligibility review</td>
 </tr>
 <tr>
-<td>ELIG_IDENTITY_MISMATCH (BR-02)</td>
-<td>EligibilityScreening</td>
-<td>✓ BR-02 identity</td>
-<td>H1 → Refuse</td>
+<td>ELIG_IDENTITY_MISMATCH</td>
+<td>BR-02</td>
+<td>EligibilityScreening: Identity fails</td>
+<td>H1</td>
 </tr>
 <tr>
-<td>ELIG_ADDRESS_MISMATCH (BR-03)</td>
-<td>EligibilityScreening</td>
-<td>✓ BR-03 address</td>
-<td>H1 → Refuse</td>
+<td>ELIG_ADDRESS_MISMATCH</td>
+<td>BR-03</td>
+<td>EligibilityScreening: Address fails</td>
+<td>H1</td>
 </tr>
 <tr>
-<td>ELIG_COVERAGE_PERIOD (BR-04)</td>
-<td>EligibilityScreening</td>
-<td>✓ BR-04 coverage period</td>
-<td>H1 → Refuse</td>
+<td>ELIG_COVERAGE_PERIOD</td>
+<td>BR-04</td>
+<td>EligibilityScreening: Coverage period fails</td>
+<td>H1</td>
 </tr>
 <tr>
-<td>ELIG_LATE_FILING (BR-05)</td>
-<td>EligibilityScreening</td>
-<td>✓ BR-05 filing deadline</td>
-<td>H1 → Refuse</td>
+<td>ELIG_LATE_FILING</td>
+<td>BR-05</td>
+<td>EligibilityScreening: Filing deadline fails</td>
+<td>H1</td>
 </tr>
 <tr>
-<td>REVIEW_CAUSE_MISMATCH (BR-15)</td>
-<td>CoverageAnalysis</td>
-<td>✓ BR-15 peril classification</td>
-<td>H2 → Approve</td>
+<td>REVIEW_LATE_WITH_JUSTIFICATION</td>
+<td>BR-05</td>
+<td>EligibilityScreening: late with justification, escalated</td>
+<td>H2 Claim review</td>
 </tr>
 <tr>
-<td>REVIEW_NARRATIVE_CONTRADICTION (BR-30)</td>
-<td>CredibilityAssessment</td>
-<td>AssessmentReportValidation — BR-08 <em>(see below)</em></td>
-<td>H2 → Approve</td>
+<td>REVIEW_AMOUNT_INFLATION</td>
+<td>BR-29 / BR-41</td>
+<td>the case's payout condition: claimed vs assessed gap</td>
+<td>H2</td>
 </tr>
 <tr>
-<td>REVIEW_PRIOR_CLAIM_EROSION (BR-24)</td>
-<td>SettlementCalculation</td>
-<td>✓ BR-24 aggregate bound, remainder quoted</td>
-<td>H2 → Approve</td>
+<td>REVIEW_CAUSE_MISMATCH</td>
+<td>BR-17</td>
+<td>CoverageAnalysis: every item excluded as wear and tear, peril fails</td>
+<td>H2</td>
 </tr>
 <tr>
-<td>REVIEW_AMOUNT_INFLATION (BR-29/41)</td>
-<td>SettlementCalculation</td>
-<td>✓ BR-29 ratio 1.2575</td>
-<td>H2 → Approve</td>
+<td>REVIEW_NARRATIVE_CONTRADICTION</td>
+<td>BR-30</td>
+<td>CredibilityAssessment: High risk, the sentence quoted</td>
+<td>H2</td>
+</tr>
+<tr>
+<td>REVIEW_PRIOR_CLAIM_EROSION</td>
+<td>BR-24</td>
+<td>SettlementCalculation: aggregate bound, the earlier claim named</td>
+<td>H2</td>
+</tr>
+<tr>
+<td>REVIEW_HISTORY_UNAVAILABLE</td>
+<td>B-05</td>
+<td>SettlementCalculation: history unavailable, nothing assumed</td>
+<td>H2</td>
 </tr>
 </tbody>
 </table>
-<p>All nine reached a human, and none slipped past without a gate task.</p>
+<p>All eleven stopped at the gate the key expects, each caught by its owner alone.</p>
 </details>
-<p><strong>The narrative-contradiction row is the exercise working, not failing.</strong> The key names CredibilityAssessment (BR-30) as owner, but the injector wrote the contradiction into the <em>assessor report</em>, and BR-30 is explicitly about the claimant's <em>own account</em>. AssessmentReportValidation caught it under BR-08, quoting both statements; CredibilityAssessment abstained and said why. The claim stopped at the right gate with the right evidence (detection met on substance), and the owner-label disagreement between the key and the PDD was <strong>logged as a finding rather than silently absorbed</strong>.</p>
-<p><strong>Restraint, measured.</strong> The canonical clean claim settled untouched five times out of five, to the cent. Two of those runs were on <em>identical documents</em> (same profile, same seed), and every figure matched, so the reproducibility test passed on agent variance alone. Two clean claims escalated <em>correctly</em>: their assessor reports never became usable, and a claim with no independent assessment is not a claim with nothing wrong. And two were falsely escalated, both on one profile, both by a judgement check inventing a conflict its own evidence contradicts, so the false-escalation target was <strong>honestly missed</strong>. The lesson from that run is to <strong>derive what you can compute</strong>: every arithmetic check it moved into a case condition never over- or under-fired again. Accept that what remains judgement will occasionally cost a human review.</p>
-<p>And the run's own checkers, written during this block, closing it out:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>python3<span class="w"> </span><span class="m">4</span>-verify/check_letters.py
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">256 check(s), 0 failure(s), 19 skipped</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">WHAT THE CLAIMANT WAS TOLD MATCHES WHAT HAPPENED, on every claim checked</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="gp">$ </span>python3<span class="w"> </span><span class="m">4</span>-verify/check_conformance.py
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">434 checks: 434 Implemented, 0 Missing, 0 Mismatch, 0 Extra</span>
-</code></pre></div>
-<p>Per problem: which Agent caught it and which task showed it to a human. And every clean claim in, settled, untouched.</p>
+<p><strong>One row is caught by the case, not an Agent.</strong> Amount inflation is arithmetic: claimed total against assessed total. The run moved that comparison out of a prompt and into a case condition, where it cannot over- or under-fire. Derive what you can compute, and leave judgement to the Agents.</p>
+<p><strong>Restraint, measured.</strong> Every clean claim in the scored batch settled with no task, and none of the clean claims across the whole block was referred. Two claims generated from the same profile and seed matched on every one of their 70 figures, so the reproducibility test passed on agent variance alone. Every letter named what its decision turned on.</p>
 
 
 

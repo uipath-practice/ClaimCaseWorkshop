@@ -1533,9 +1533,9 @@ The seed numbers the blocks and this guide groups them into its sections the sam
 <h2 id="managing-context-between-blocks">Managing context between blocks<a class="headerlink" href="#managing-context-between-blocks" title="Permanent link">&para;</a></h2>
 <p>A coding agent's context window fills, and what was never written down does not survive it.</p>
 <ul>
-<li><strong>Clear context at block boundaries.</strong> Run <code>/clear</code> or start a fresh session. With a large context window, several blocks fit in one session; with a smaller one, clear after every block.</li>
+<li><strong>Clear context at block boundaries.</strong> Run <code>/clear</code> or start a fresh session. The seed's <code>README.md</code>, <em>Clearing your agent's context</em>, says when for your context size.</li>
 <li><strong><code>PROGRESS.md</code> is the memory between sessions.</strong> Every block appends names, keys and decisions the moment they exist, so the next session resumes from the file, not from recollection.</li>
-<li><strong>Upload the solution at the end of every block.</strong> Everything the agent builds stays local until then, and the upload is what lets you <em>go and look</em> in Studio Web.</li>
+<li><strong>Upload the solution at the end of every block that changed it, once it exists (from 3c).</strong> Everything the agent builds stays local until then, and the upload is what lets you <em>go and look</em> in Studio Web.</li>
 </ul>
 <h2 id="driving-your-agent-well">Driving your agent well<a class="headerlink" href="#driving-your-agent-well" title="Permanent link">&para;</a></h2>
 <p>Six habits, whatever agent you brought:</p>
@@ -1621,7 +1621,7 @@ The seed numbers the blocks and this guide groups them into its sections the sam
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>These are expectations, not promises. Agents evolve, models differ, and a block that hits a real defect runs longer.</p>
-<p><strong>Reasoning effort:</strong> in the most recent reference runs, a medium effort setting reached the same result as a maximum one on every block, with about 60% of the tokens. Raise it when a block stalls on the same failure twice, not by default.</p>
+<p><strong>Reasoning effort:</strong> start at medium; raise it when a block stalls on the same failure twice, not by default.</p>
 </div>
 
 

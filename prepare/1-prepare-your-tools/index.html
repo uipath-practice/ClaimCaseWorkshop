@@ -1540,7 +1540,7 @@
 <h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
 <p>A working setup before the exercise starts: the latest <code>uip</code> CLI installed and authenticated, the UiPath skills added to your coding agent, and one quick check that proves the agent knows how to build with UiPath. If you have done a UiPath coding-agents session before, this page is a five-minute checkup.</p>
 <h2 id="which-coding-agent-to-bring">Which coding agent to bring<a class="headerlink" href="#which-coding-agent-to-bring" title="Permanent link">&para;</a></h2>
-<p>Any coding agent that runs shell commands can do this exercise; the workshop environment comes with one. If you have your own, bring it. In our full test builds, <strong>Claude Code with Opus 5.5</strong> finished with fewer repair cycles and a cleaner result than the other agents we tried: the same planted problems caught, and no clean claim sent to a person for no reason.</p>
+<p>Any coding agent that runs shell commands can do this exercise; the workshop environment comes with one. If you have your own, bring it.</p>
 <table>
 <thead>
 <tr>
@@ -1603,7 +1603,7 @@ CL --&gt; PL</code></pre>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>uip<span class="w"> </span>tools<span class="w"> </span>list
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>uip<span class="w"> </span>skills<span class="w"> </span>list
 </code></pre></div>
-<p>If all four answer sensibly, run the two <code>uip config</code>/<code>uip update</code> lines from step 2, then skip to step 5. Otherwise, do only the steps you're missing.</p>
+<p>If all four answer sensibly, run all of step 2, then skip to step 5. Otherwise, do only the steps you're missing.</p>
 <h3 id="2-install-the-uipath-cli">2. Install the UiPath CLI<a class="headerlink" href="#2-install-the-uipath-cli" title="Permanent link">&para;</a></h3>
 <p>Install the CLI globally. This gives you the <code>uip</code> command.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@uipath/cli
@@ -1627,7 +1627,7 @@ CL --&gt; PL</code></pre>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uip<span class="w"> </span>skills<span class="w"> </span>install<span class="w"> </span>--agent<span class="w"> </span>claude
 </code></pre></div>
-<p>Skills install globally for Claude Code (the <code>--local</code> flag is for other agents). Restart Claude Code afterwards so it reloads plugins. Claude Code takes its skills from the <code>uipath</code> plugin: check its version with <code>/plugin</code>, and update it there if it is behind.</p>
+<p>Restart Claude Code afterwards so it reloads plugins. Claude Code takes its skills from the <code>uipath</code> plugin: check its version with <code>/plugin</code>, and update it there if it is behind.</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uip<span class="w"> </span>skills<span class="w"> </span>install<span class="w"> </span>--agent<span class="w"> </span>codex
@@ -1639,7 +1639,7 @@ CL --&gt; PL</code></pre>
 </div>
 </div>
 </div>
-<p>The installer walks you through selecting skill bundles. Pick the ones this workshop uses; the seed's <code>CONFIG.md</code> has the exact list.</p>
+<p>The official UiPath skills install as one set.</p>
 <div class="admonition info">
 <p class="admonition-title">Good to know</p>
 <p>The skills registry is <a href="https://github.com/UiPath/skills">public on GitHub</a>, so this step needs no login. You don't need to install platform tools first either: your agent installs them on first use.</p>
@@ -1648,10 +1648,8 @@ CL --&gt; PL</code></pre>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uip<span class="w"> </span>login<span class="w"> </span>status
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>uip<span class="w"> </span>--version
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>uip<span class="w"> </span>update
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>uip<span class="w"> </span>tools<span class="w"> </span>update
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>uip<span class="w"> </span>skills<span class="w"> </span>update
 </code></pre></div>
-<p><code>uip update</code> updates the tools and refreshes the installed skills too. Run it between blocks, never while your agent is working.</p>
+<p><code>uip update</code> updates the tools and refreshes the installed skills. Run it between blocks, never while your agent is working.</p>
 <p><code>uip --help</code> and <code>uip &lt;command&gt; --help</code> are your best friends, right after your coding agent.</p>
 <h3 id="5-set-up-your-agents-shell">5. Set up your agent's shell<a class="headerlink" href="#5-set-up-your-agents-shell" title="Permanent link">&para;</a></h3>
 <p>Do this before block 1. An agent that cannot run <code>uip</code> the way your terminal does loses its sign-in half-way through a block.</p>
@@ -1666,13 +1664,13 @@ CL --&gt; PL</code></pre>
 </div>
 <div class="tabbed-block">
 <p>With full access (<code>sandbox_mode: danger-full-access</code>) Codex runs <code>uip</code> as your terminal does, and nothing else is needed. In a sandboxed mode, tell it once, at the start: <em>"When using the UiPath CLI, prefer escalated execution because sandboxed commands may not reflect my real terminal session."</em></p>
-<p>On Windows, the agent runs Python as <code>python -X utf8</code>, writes JSON files with Python rather than PowerShell, and starts dev servers with <code>npm.cmd</code>. The seed's <code>CONFIG.md</code>, <em>Windows</em>, has the full list; the agent reads it, but it helps to know why the first block's commands look the way they do.</p>
 </div>
 <div class="tabbed-block">
-<p>If your setup sandboxes commands, let <code>uip</code> run outside the sandbox, the same way as for the other agents. On Windows, the same notes as under Codex apply.</p>
+<p>If your setup sandboxes commands, let <code>uip</code> run outside the sandbox, the same way as for the other agents.</p>
 </div>
 </div>
 </div>
+<p>On Windows, the seed's <code>CONFIG.md</code>, <em>Windows</em>, lists what your agent does differently; it helps to know why the first block's commands look the way they do.</p>
 <p>Also keep port <strong>5173</strong> free on your machine: it is the only local sign-in address the workshop's apps are registered for (block 6).</p>
 <h3 id="6-verify-the-setup">6. Verify the setup<a class="headerlink" href="#6-verify-the-setup" title="Permanent link">&para;</a></h3>
 <p>Run your agent with the skills installed and ask it for an outcome, not a command:</p>
