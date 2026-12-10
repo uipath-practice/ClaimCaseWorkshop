@@ -34,6 +34,16 @@ Steps:
 - **A gate opens because something needs a person, never as a formality.** A clean claim raises no task at all, and the happy path still records, explicitly, that it was decided automatically.
 - **Fail towards the human.** Unset, empty and false must all *open* a gate. A condition that quietly closes one on missing data is the most expensive kind of correct-looking plan.
 
+!!! note "When the task is larger than the context"
+    This is the largest build in the workshop, so context size matters more than ever. Models differ in window size and in how they behave as the window fills: some compensate for smaller windows remarkably well. Four habits fit a large task into any window:
+
+    - write as you go (compaction preserves only what is already written)
+    - names and keys into `PROGRESS.md` the moment they exist (post-compact can read it)
+    - self-contained pieces delegated to a subagent
+    - clear and resume from files
+
+    There will always be tasks larger than the largest context of the day; the craft is working so the limit doesn't matter.
+
 ## The gates
 
 ```bash

@@ -51,5 +51,27 @@ Then check the build against the **design**, not just the process: enumerate eve
 
 ## Proof
 
-A finished Verify has a scorecard with one row per planted problem: which Agent caught it and which gate task showed it to a human, and every clean claim beside it, settled untouched.
+A finished Verify has a scorecard with one row per planted problem: which component caught it and which gate task showed it to a human, and every clean claim beside it, settled untouched. Evidence from a real run of this block:
+
+??? example "The results table: eleven planted problems against the answer key (expand)"
+
+    | Planted problem | Rule | Caught by, alone | Gate a person saw |
+    |---|---|---|---|
+    | ELIG_POLICY_LAPSED | BR-01 | EligibilityScreening: Policy status fails | H1 Eligibility review |
+    | ELIG_IDENTITY_MISMATCH | BR-02 | EligibilityScreening: Identity fails | H1 |
+    | ELIG_ADDRESS_MISMATCH | BR-03 | EligibilityScreening: Address fails | H1 |
+    | ELIG_COVERAGE_PERIOD | BR-04 | EligibilityScreening: Coverage period fails | H1 |
+    | ELIG_LATE_FILING | BR-05 | EligibilityScreening: Filing deadline fails | H1 |
+    | REVIEW_LATE_WITH_JUSTIFICATION | BR-05 | EligibilityScreening: late with justification, escalated | H2 Claim review |
+    | REVIEW_AMOUNT_INFLATION | BR-29 / BR-41 | the case's payout condition: claimed vs assessed gap | H2 |
+    | REVIEW_CAUSE_MISMATCH | BR-17 | CoverageAnalysis: every item excluded as wear and tear, peril fails | H2 |
+    | REVIEW_NARRATIVE_CONTRADICTION | BR-30 | CredibilityAssessment: High risk, the sentence quoted | H2 |
+    | REVIEW_PRIOR_CLAIM_EROSION | BR-24 | SettlementCalculation: aggregate bound, the earlier claim named | H2 |
+    | REVIEW_HISTORY_UNAVAILABLE | B-05 | SettlementCalculation: history unavailable, nothing assumed | H2 |
+
+    All eleven stopped at the gate the key expects, each caught by its owner alone.
+
+**One row is caught by the case, not an Agent.** Amount inflation is arithmetic: claimed total against assessed total. The run moved that comparison out of a prompt and into a case condition, where it cannot over- or under-fire. Derive what you can compute, and leave judgement to the Agents.
+
+**Restraint, measured.** Every clean claim in the scored batch settled with no task, and none of the clean claims across the whole block was referred. Two claims generated from the same profile and seed matched on every one of their 70 figures, so the reproducibility test passed on agent variance alone. Every letter named what its decision turned on.
 
