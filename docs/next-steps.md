@@ -1,7 +1,7 @@
 # Next Steps
 
 !!! tip "You did it"
-    A claim goes in as three PDFs and comes out settled, or in front of exactly the right person. You designed it from a business document, built it in six proven blocks, hunted ten planted problems, and handed it over pinned, documented and runnable by a stranger.
+    A claim goes in as three PDFs and comes out settled, or in front of exactly the right person. You designed it from a business document, built it in six proven blocks, hunted eleven planted problems, and handed it over pinned, documented and runnable by a stranger.
 
 ## What you learned, beyond this solution
 
@@ -29,7 +29,7 @@ You just built in a day what the PDD budgeted at 25 person-days, and that first-
   uip tools update
   ```
 
-  The CLI and its tools also update themselves on first use each day within the line you pinned, and `uip update` refreshes the skills.
+  The CLI and its tools also update themselves on first use each day, and `uip update` refreshes the skills.
 
 - The [skills registry](https://github.com/UiPath/skills) is public: fork it and encode *your* organization's best practices the way this workshop's seed encoded these.
 - Start your next build the way this one started: a process document, a generated design, a gate. Do it on your own process, at your own company.

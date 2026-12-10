@@ -23,9 +23,6 @@ Steps:
 - **Routing, not re-description.** Each task names which skill builds it and which `sdd.md` sections to read, and nothing more. A task that re-explains the architecture is a second copy of the design; two copies of one fact always end up disagreeing.
 - **A check after every creation.** Every generating task carries a `Validate:` step, and a test task sits before anything deploys. The plan carries the discipline the build will be too busy for.
 
-!!! info "Where UiPath is going: the genome"
-    The planner can also write a **genome**: one build specification with numbered acceptance criteria, carried out by a genome skill in a single run. This workshop keeps `tasks.md`, because each block is proven on the platform before the next one starts.
-
 ## Review the plan
 
 Read it top to bottom once and ask two questions:

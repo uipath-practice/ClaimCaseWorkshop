@@ -21,7 +21,7 @@ One claim arrives as three PDF documents; a settled claim, or a decision from th
 
 - **Site:** MkDocs Material. Pages live in `docs/`, one folder per section, and the navigation is in `mkdocs.yml`.
 - **The seed** is its own repository, [PropertyClaimsSeeds](https://github.com/uipath-practice/PropertyClaimsSeeds), mounted here as the `seeds/` submodule. Lesson pages transclude its prompts at build time (`pymdownx.snippets`), so the course always shows the exact prompt a participant runs. The pinned submodule commit is the seed version a cohort uses; `seeds/VERSION` names it.
-- **Seed excerpts by line range** (`--8<-- "seeds/PDD.md:380:391"`) do not fail the build when the seed moves; they render the wrong lines. After every `seeds/` bump, re-check them (`CLAUDE.md`, rule 3).
+- **Seed excerpts by line range** (`--8<-- "seeds/PDD.md:<from>:<to>"`) do not fail the build when the seed moves; they render the wrong lines. After every `seeds/` bump, re-check them (`CLAUDE.md`, rule 3).
 - **Environment values** (training URL, tenant) are macros from `main.py`, switched with `COURSE_ENV` (`staging` or `prod`).
 - **Authoring rules and templates** live in `Master/`, and `CLAUDE.md` carries the always-on subset for coding agents. `Master/Language.md` covers voice, word choices and the patterns that make a page read as generated.
 - **Maintainer commands** for Claude Code (new, review and publish a lesson or exercise) are in `.claude/commands/`.

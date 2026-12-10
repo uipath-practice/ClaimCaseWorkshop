@@ -24,7 +24,7 @@ Steps:
 - [x] Generate the case plan from `sdd.md` with the generator the cookbook names, and close what it leaves open
 - [x] Put every fix to the generated plan in one regeneration script; nothing is edited by hand
 - [x] Fix the shapes `check_caseplan.py` names
-- [x] Validate: `uip maestro case validate --strict --sdd sdd.md` + `check_caseplan.py`
+- [x] Validate: `check_caseplan.py`, then `uip maestro case validate --strict --sdd sdd.md`
 - [x] Upload the solution to Studio Web
 - [x] Update `PROGRESS.md`
 
@@ -34,24 +34,14 @@ Steps:
 - **A gate opens because something needs a person, never as a formality.** A clean claim raises no task at all, and the happy path still records, explicitly, that it was decided automatically.
 - **Fail towards the human.** Unset, empty and false must all *open* a gate. A condition that quietly closes one on missing data is the most expensive kind of correct-looking plan.
 
-!!! note "When the task is larger than the context"
-    This is the largest build in the workshop, so context size matters more than ever. Models differ in window size and in how they behave as the window fills: some compensate for smaller windows remarkably well. Four habits fit a large task into any window:
-    
-	- write as you go (compaction preserves only what is already written) 
-    - names and keys into `PROGRESS.md` the moment they exist (post-compact can read it)
-    - self-contained pieces delegated to a subagent (the app, in this block) 
-    - clear and resume from files
-    
-    There will always be tasks larger than the largest context of the day; the craft is working so the limit doesn't matter.
-
 ## The gates
 
 ```bash
-uip maestro case validate <path-to>/caseplan.case --strict --sdd sdd.md
 python3 3d-case/check_caseplan.py <path-to>/caseplan.case
+uip maestro case validate <path-to>/caseplan.case --strict --sdd sdd.md
 ```
 
-The **strict profile** compares the plan against your own `sdd.md` and refuses a plain `Valid`. The shipped checker then catches shapes the validator passes and the runtime rejects, so it runs after every regeneration. Run the script as it ships: reimplementing its rules is not the gate.
+The shipped checker catches shapes the validator passes and the runtime rejects, so it runs after every regeneration. The **strict profile** then compares the plan against your own `sdd.md` and refuses a plain `Valid`. Run the script as it ships: reimplementing its rules is not the gate.
 
 The validator's errors are runtime failures spelled out in advance: a gate you route around does not go away; it fails later, at several minutes per deploy cycle.
 

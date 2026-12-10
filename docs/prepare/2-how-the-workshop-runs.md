@@ -55,9 +55,9 @@ Every block ends with a check that passes or fails, because a result that only l
 
 A coding agent's context window fills, and what was never written down does not survive it.
 
-- **Clear context at block boundaries.** Run `/clear` or start a fresh session. With a large context window, several blocks fit in one session; with a smaller one, clear after every block.
+- **Clear context at block boundaries.** Run `/clear` or start a fresh session. The seed's `README.md`, *Clearing your agent's context*, says when for your context size.
 - **`PROGRESS.md` is the memory between sessions.** Every block appends names, keys and decisions the moment they exist, so the next session resumes from the file, not from recollection.
-- **Upload the solution at the end of every block.** Everything the agent builds stays local until then, and the upload is what lets you *go and look* in Studio Web.
+- **Upload the solution at the end of every block that changed it, once it exists (from 3c).** Everything the agent builds stays local until then, and the upload is what lets you *go and look* in Studio Web.
 
 ## Driving your agent well
 
@@ -97,4 +97,4 @@ Expect your coding agent to run roughly this long per block, plus your own revie
 !!! note
     These are expectations, not promises. Agents evolve, models differ, and a block that hits a real defect runs longer.
 
-    **Reasoning effort:** in the most recent reference runs, a medium effort setting reached the same result as a maximum one on every block, with about 60% of the tokens. Raise it when a block stalls on the same failure twice, not by default.
+    **Reasoning effort:** start at medium; raise it when a block stalls on the same failure twice, not by default.

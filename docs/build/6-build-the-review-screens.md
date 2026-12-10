@@ -21,8 +21,7 @@ Steps:
 
 - [x] Read `PDD.md` §5.7, `contracts/review-task.md`, `3f-validation/layout.md` and `brand.md`; load the uipath-coded-apps skill
 - [x] Capture fixtures from the seat's own live records (the decided states verbatim, the waiting states rewound to the columns that exist at that gate), plus the real PDFs for the document overlay; capture each open-gate fixture while its task is still open
-- [x] Derive the status→stage map from `caseplan.case` (a stage list typed into the app is forbidden; generate it)
-- [x] Build the two gate screens into the app registered at 3d: same name, same schema, contract untouched
+- [x] Build the two gate screens into the app registered at 3d: same name, same schema, contract untouched; the claim view is its own component, `src/ClaimScreen.tsx`, which block 6 imports
 - [x] Serve locally inside an Action Center stand-in and pause: the reviewer walks the four states
 - [x] Apply the feedback; prove the shipped bundle carries no dev fixtures; pack → `publish -t Action` → deploy the app alone
 - [x] Prove write-back per gateway: fresh claim, task completed from the CLI, record read back
@@ -110,7 +109,7 @@ Every panel on the screen exists because a requirement asked for it. Read a scre
 === "Eligibility checks"
 
     - **The PDD requires:** at H1 the reviewer sees *"all five screening checks with their results and reasons, passes included… Not a summary"* (`PDD.md` §5.7). BR-01 fails when the premium is unpaid from a date before the loss; BR-04's period includes its last day.
-    - **The SDD defined:** EligibilityScreening returns `out_EligibilityChecksJSON`, exactly five entries in rule order, each with `rule`, `check`, `evidence`, `result` and `reason`; the case opens H1 only when one is not a plain `Pass`.
+    - **The SDD defined:** EligibilityScreening's checks land in `eligibilityChecksJson`, exactly five entries in rule order, each with `rule`, `check`, `evidence`, `result` and `reason`; the case opens H1 only when one is not a plain `Pass`.
     - **The agent built:** the failure open at the top with its rule and the evidence it quotes, the four passes collapsed to a count, and the count of concerns on the tab (`3f-validation/layout.md`, *the checks*). Check that a failure explains itself from its own evidence, and that a loss on the policy's last day passes.
 
     ![The eligibility checks: policy status failed under BR-01 with the lapsed date and the date of loss quoted, four other checks passed with their evidence, a loss on the policy's last day inside the period](6-build-the-review-screens.images/check-eligibility.png){ .screenshot }
@@ -118,7 +117,7 @@ Every panel on the screen exists because a requirement asked for it. Read a scre
 === "Payout checks"
 
     - **The PDD requires:** BR-29 compares the claimed **total** with the assessor's total and flags more than 20 % above it, never single items; BR-31 notes the ratio and leaves the finding to BR-29.
-    - **The SDD defined:** the settlement's own checks in `out_PayoutChecksJSON` (`basis`, `reasonableness` with both totals and the ratio, `aggregate`, `outstanding`), with the arithmetic recomputed by the case from the agent's lines.
+    - **The SDD defined:** the settlement's own checks in `payoutChecksJson` (`basis`, `reasonableness` with both totals and the ratio, `aggregate`, `outstanding`), with the arithmetic recomputed by the case from the agent's lines.
     - **The agent built:** one flag naming the rule, both totals and the ratio, the other checks collapsed, and the notes the calculation left for the adjuster, each sublimit that reduced a line. Check that the flag quotes both totals, and that anything the agent could not decide is written as a question for the adjuster, not settled silently.
 
     ![The payout checks: the claimed total flagged under BR-29 at 1.32 times the assessor's estimate, two other checks passed, and the notes the calculation left for the adjuster: three sublimits that reduced lines and one split it could not make](6-build-the-review-screens.images/check-payout.png){ .screenshot }
@@ -134,8 +133,8 @@ Every panel on the screen exists because a requirement asked for it. Read a scre
 === "Decided claim"
 
     - **The spec requires:** completing a task drops its inputs; only `inOuts` and `outputs` survive, so a decided task must still find its claim (`contracts/review-task.md`). A decided screen says so at the top and names who decided: *"outcome, timestamp, person, reason, no controls"* (`layout.md`).
-    - **The SDD defined:** the record's `decisionJson.outcome` carries the outcome, `decidedAt`, the reason and `decidedBy`, and this run's SDD wrote `decidedBy` as the role, `"Claims adjuster"`.
-    - **The agent built:** the claim reopened from *Completed*, every stage ticked, the decision with its time and reason, no controls, and a plain note that *the claim record names the role, not the person*. The screen is honest about a gap the SDD created: the layout asks for the person. Check that a completed task opens, and look at who it says decided.
+    - **The SDD defined:** the record's `decisionJson.outcome` carries the outcome, `decidedAt`, the reason and `decidedBy`.
+    - **The agent built:** the claim reopened from *Completed*, every stage ticked, the decision with its time and reason, no controls, and who decided. Check that a completed task opens, and that it names the person who decided, as the layout asks.
 
     ![A decided claim review reopened read-only: the claim identified, every stage ticked to Approved, the decision with its time and reason, the adjuster named by role with a note that the record holds no person, the four at-a-glance cards](6-build-the-review-screens.images/check-decided-claim-W.png){ .screenshot width="900" }
 

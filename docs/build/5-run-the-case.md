@@ -10,13 +10,10 @@ The plan is checked but has never met a real claim. This block deploys it and fi
 
 Steps:
 
-- [x] Compile the case plan to BPMN (`uip maestro case pack`)
-- [x] Wire the RPA / Agent / connector task inputs and outputs
-- [x] Recompile and validate
-- [x] Solution pack, publish, deploy for the first time
-- [x] Run the auto-settle claim (happy path, no human)
-- [x] Run the four human routes (proceed/refuse at the first gate, approve/deny at the second)
-- [x] Verify and fix all five routes; check the data landed on the claim record
+- [x] Deploy, and start one claim on each new version before you start more
+- [x] Run the clean claim to a settlement with no task raised; check the claim record and the case timeline
+- [x] Aim a claim at each of the four human routes (proceed/refuse at the first gate, approve/deny at the second)
+- [x] Decide the gate tasks from the command line, reading the claim record before each one
 - [x] Upload the solution to Studio Web
 - [x] Update `PROGRESS.md`
 

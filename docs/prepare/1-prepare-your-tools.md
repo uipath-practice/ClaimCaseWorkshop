@@ -12,7 +12,7 @@ A working setup before the exercise starts: the latest `uip` CLI installed and a
 
 ## Which coding agent to bring
 
-Any coding agent that runs shell commands can do this exercise; the workshop environment comes with one. If you have your own, bring it. In our full test builds, **Claude Code with Opus 5.5** finished with fewer repair cycles and a cleaner result than the other agents we tried: the same planted problems caught, and no clean claim sent to a person for no reason.
+Any coding agent that runs shell commands can do this exercise; the workshop environment comes with one. If you have your own, bring it.
 
 | | What it changes for you |
 |---|---|
@@ -63,7 +63,7 @@ uip tools list
 uip skills list
 ```
 
-If all four answer sensibly, run the two `uip config`/`uip update` lines from step 2, then skip to step 5. Otherwise, do only the steps you're missing.
+If all four answer sensibly, run all of step 2, then skip to step 5. Otherwise, do only the steps you're missing.
 
 ### 2. Install the UiPath CLI
 
@@ -120,7 +120,7 @@ uip login
     uip skills install --agent opencode
     ```
 
-The installer walks you through selecting skill bundles. Pick the ones this workshop uses; the seed's `CONFIG.md` has the exact list.
+The official UiPath skills install as one set.
 
 !!! info "Good to know"
     The skills registry is [public on GitHub](https://github.com/UiPath/skills), so this step needs no login. You don't need to install platform tools first either: your agent installs them on first use.
