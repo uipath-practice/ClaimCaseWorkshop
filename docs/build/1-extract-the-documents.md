@@ -23,11 +23,6 @@ Steps:
 
 - **Why two claims.** One claim proves the fields exist; the second proves the key set does not vary and the damage inventory repeats one row per item, not one blob.
 - **Keys come from the payload, never from the form's labels.** The model emits `TypeOfIncident`, not the printed *Type of Incident*. Every extraction binding downstream is optional-chained, so a wrong key never throws; it silently yields nothing, and the first symptom would be an empty field three blocks from now. That is why this block ends with a checker.
-- **Confidence has three states**, not two: confident, unconfident, and *absent*. A threshold rule that special-cases only one of them ends up flagging empty optional fields as data problems.
-- **Payload sizes are a design input.** About 5,000–5,600 characters per claim, ~500 per damage row, five rows maximum. Your entity columns and agent input budgets are sized against these numbers in the next blocks.
-
-!!! note "Publishing is not deploying"
-    The shared model is *published* and callers pin its version, so it needs no deployment into your folder at all. Two different verbs, two different lifecycles; keeping them apart will matter again at the app block.
 
 ## The gate
 

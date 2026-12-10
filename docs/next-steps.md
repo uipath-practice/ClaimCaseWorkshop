@@ -25,11 +25,10 @@ You just built in a day what the PDD budgeted at 25 person-days, and that first-
 - **Keep your toolchain current.** Skills and tools evolve quickly:
 
   ```bash
-  uip skills update
-  uip tools update
+  uip update
   ```
 
-  The CLI and its tools also update themselves on first use each day, and `uip update` refreshes the skills.
+  It updates the tools and refreshes the skills; the CLI and its tools also update themselves on first use each day.
 
 - The [skills registry](https://github.com/UiPath/skills) is public: fork it and encode *your* organization's best practices the way this workshop's seed encoded these.
 - Start your next build the way this one started: a process document, a generated design, a gate. Do it on your own process, at your own company.

@@ -41,14 +41,7 @@ Coded Apps can be served locally and previewed before publishing to Orchestrator
 !!! tip "Be there when it pauses"
     This review needs a person at a browser, and the agent waits for you. Plan for it: know roughly when block 3f reaches its pause, and if someone else reviews for you (a colleague, the instructor), book them for that moment. The agent hands over the four URLs and what each state should show, and waits for your answer. Tell it what you saw in plain words; *"approved"* is an answer too.
 
-Reading is half of it; **use the controls too**, because the stand-in runs the same form code the deployed app will:
-
-- **Every PDF opens** in the document view: the claim form, the policy and the assessor report, each with a readable first page, not a blank frame
-- **A decision needs a reason**: press an outcome with the reason empty and the screen refuses it and says why (the buttons stay enabled on purpose, so keyboards and screen readers reach them); the reason can be edited after you type it
-- **Settlement lines are adjustable on the claim review**: change one line down and one up, see the total follow, and see a change without its own reason refused; a line raised above the higher of the claimed amount and the assessor's estimate is refused too (`PDD.md` BR-61)
-- **The eligibility review edits nothing**: its five checks are read-only, only the outcome and the reason are yours
-
-The stand-in's buttons send nothing anywhere: *Show messages* displays the payload a decision would send, so check that it carries your outcome, your reason and any changed lines.
+Reading is half of it; **use the controls too**, because the stand-in runs the same form code the deployed app will. Open every PDF, try a decision without a reason, change settlement lines up and down; the agent's hand-over lists what each control should do, and *Show messages* displays the payload a decision would send.
 
 Hand what you find back to the agent, let it fix, refresh, and approve. **Then** it publishes once. Your iteration loop has layers: 
 
@@ -79,9 +72,6 @@ Here is that review from a real run: the four states, served on the local Action
 ## What the agent will review
 
 - **A decision carries a reason, always.** The contract makes `reviewerNotes` required at both gates, because an inspected **decision with a reason teaches the system** which pattern failed; "a rubber-stamped click is theater" (*The Work That Remains*). If the screen makes the reason easy to skip, it built the wrong habit.
-- **One malformed field must not take down the screen.** Generated data varies. Pin shapes upstream where you can, but handle unexpected data in each panel so a "blank page" becomes one panel saying *"could not render the policy"* with the **decision still makeable**. 
-- **What survives task completion.** Completing a task in Action Center drops its inputs; only inOuts and outputs survive. That is why the app reads the claim from the Data Fabric entity, not from its input arguments: it still renders after the task is completed.
-- **Text a person reads is plain.** The screen shows agent reasons as the agent wrote them; the agents' house style (no field names, no JSON, no em dashes) is what makes that readable.
 
 ## The gate
 
@@ -104,45 +94,35 @@ A check that fails goes back to the agent with what you saw; it is a screen defe
 
 ### What each check traces back to
 
-Every panel on the screen exists because a requirement asked for it. Read a screen the way the chain runs: what the PDD requires, how your `sdd.md` pinned it, what the agent built from that. Here is that chain on a real run's deployed screens:
+Every panel exists because a requirement asked for it: read a screen against `PDD.md` §5.7 and `3f-validation/layout.md`. From a real run's deployed screens:
 
 === "Eligibility checks"
 
-    - **The PDD requires:** at H1 the reviewer sees *"all five screening checks with their results and reasons, passes included… Not a summary"* (`PDD.md` §5.7). BR-01 fails when the premium is unpaid from a date before the loss; BR-04's period includes its last day.
-    - **The SDD defined:** EligibilityScreening's checks land in `eligibilityChecksJson`, exactly five entries in rule order, each with `rule`, `check`, `evidence`, `result` and `reason`; the case opens H1 only when one is not a plain `Pass`.
-    - **The agent built:** the failure open at the top with its rule and the evidence it quotes, the four passes collapsed to a count, and the count of concerns on the tab (`3f-validation/layout.md`, *the checks*). Check that a failure explains itself from its own evidence, and that a loss on the policy's last day passes.
+    A failure open at the top with its rule and the evidence it quotes; the passes collapsed to a count.
 
     ![The eligibility checks: policy status failed under BR-01 with the lapsed date and the date of loss quoted, four other checks passed with their evidence, a loss on the policy's last day inside the period](6-build-the-review-screens.images/check-eligibility.png){ .screenshot }
 
 === "Payout checks"
 
-    - **The PDD requires:** BR-29 compares the claimed **total** with the assessor's total and flags more than 20 % above it, never single items; BR-31 notes the ratio and leaves the finding to BR-29.
-    - **The SDD defined:** the settlement's own checks in `payoutChecksJson` (`basis`, `reasonableness` with both totals and the ratio, `aggregate`, `outstanding`), with the arithmetic recomputed by the case from the agent's lines.
-    - **The agent built:** one flag naming the rule, both totals and the ratio, the other checks collapsed, and the notes the calculation left for the adjuster, each sublimit that reduced a line. Check that the flag quotes both totals, and that anything the agent could not decide is written as a question for the adjuster, not settled silently.
+    One flag naming the rule with both totals and the ratio; the calculation's notes for the adjuster.
 
     ![The payout checks: the claimed total flagged under BR-29 at 1.32 times the assessor's estimate, two other checks passed, and the notes the calculation left for the adjuster: three sublimits that reduced lines and one split it could not make](6-build-the-review-screens.images/check-payout.png){ .screenshot }
 
 === "Settlement adjustment"
 
-    - **The PDD requires:** at H2 the adjuster may change *"any settlement line, up or down, within BR-61. Every change carries a reason"* (§5.7); the recommendation is never mutated (BR-60); a line cannot go above the higher of claimed and assessed, or its cap (BR-61); an override without a reason is not accepted (BR-62).
-    - **The SDD defined:** the adjuster's confirmed settlement comes back as `settlementJson`: `recommendedNetPayable`, `netPayable` and one `overrides` entry per changed line with `original`, `new` and `reason`.
-    - **The agent built:** *Recommended* and *Confirmed* side by side, the changed line marked with its reason in the adjuster's words, each cap that bound a line named, the deductible taken once, and both net figures at the bottom. Check that the recommended column did not move, and that the confirmed net is what the letter states.
+    Recommended and confirmed side by side, the changed line carrying the adjuster's reason.
 
     ![The settlement line by line: item 1 changed by the adjuster from 4,963.79 to 4,209.91 with the reason quoted, sublimits named on three lines, the deductible taken once, recommended net SGD 17,107.56 against confirmed SGD 16,353.68](6-build-the-review-screens.images/check-settlement-override-W.png){ .screenshot width="900" }
 
 === "Decided claim"
 
-    - **The spec requires:** completing a task drops its inputs; only `inOuts` and `outputs` survive, so a decided task must still find its claim (`contracts/review-task.md`). A decided screen says so at the top and names who decided: *"outcome, timestamp, person, reason, no controls"* (`layout.md`).
-    - **The SDD defined:** the record's `decisionJson.outcome` carries the outcome, `decidedAt`, the reason and `decidedBy`.
-    - **The agent built:** the claim reopened from *Completed*, every stage ticked, the decision with its time and reason, no controls, and who decided. Check that a completed task opens, and that it names the person who decided, as the layout asks.
+    A completed task reopened read-only: the decision, its time and reason, no controls.
 
     ![A decided claim review reopened read-only: the claim identified, every stage ticked to Approved, the decision with its time and reason, the adjuster named by role with a note that the record holds no person, the four at-a-glance cards](6-build-the-review-screens.images/check-decided-claim-W.png){ .screenshot width="900" }
 
 === "Correspondence"
 
-    - **The PDD requires:** the adjuster sees *"every letter already sent to the claimant"* (§5.7); the claimant is written to exactly twice, received and outcome (BR-50); the letter explains the outcome and never re-opens it (BR-52).
-    - **The SDD defined:** the tenant-level `ClaimCorrespondence` entity as the letters as sent, one row per letter, two per claim, joined to the claim by `claimId`.
-    - **The agent built:** the thread in the order sent, with date, recipient, subject carrying the claim number, and body, and the count on the tab (`layout.md`, *correspondence*). Check that there are exactly two letters, and that the outcome letter gives the reason a person ruled on.
+    The letters as sent, two per claim, in order.
 
     ![The correspondence thread: two letters to the claimant, the receipt and the outcome, each subject carrying the claim number, the refusal explaining that the assessor found water damage where the form reported wind](6-build-the-review-screens.images/check-correspondence-W.png){ .screenshot width="900" }
 
@@ -181,17 +161,3 @@ The regions are fixed by `layout.md` and the look by `brand.md`, and still diffe
     ![The claim review screen as built by GPT-5.6 Terra](6-build-the-review-screens.images/app-variant-gpt-5-6-terra-W.png){ .screenshot width="900" }
 
 The layout contract fixes the regions and leaves the styling open, so each model styles the screens its own way. The localhost pause is where you review that styling before it ships.
-
----
-
-!!!note "Could this block have run in parallel with the previous one?" 
-	In this course we go step by step, because we're here to learn, not to race. In real life, independent builds can run in parallel.
-	
-	The block that tests the case plan and this one, which builds the Coded App, barely overlap:
-	
-	- The run block **redeploys the solution**, while this block redeploys **the app alone**
-	- The contract for both was pinned back at registration
-	- The run block completes its tasks from the command line and never waits for an Action App.
-	 
-	 However, the app screens are built against payloads real runs produced, and the first fully populated record exists as soon as the clean claim has settled: fork there.
-

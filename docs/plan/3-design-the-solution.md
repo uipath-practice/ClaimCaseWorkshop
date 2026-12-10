@@ -57,15 +57,6 @@ This gate is also what makes the exercise model-proof: different models design d
 
 What a passing design looks like, from a real run of this block.
 
-The stage model, answering the PDD's §5.5 exactly:
-
-```text
-| 2 | **Stage model** | Six primary stages (Intake → Eligibility Screening → Awaiting Inspection →
-Analysis → Claim Review → Approved) plus two secondary stages (Denied, Missing Details) | `PDD.md`
-§5.5 fixes the eight stages, their owners and which are required for completion; *Approved* is the
-healthy ending and *Denied* is explicitly the secondary unhappy ending. |
-```
-
 One task's **Design Rationale**, naming its PDD step and disclosing a substitution instead of making it silently:
 
 ```text

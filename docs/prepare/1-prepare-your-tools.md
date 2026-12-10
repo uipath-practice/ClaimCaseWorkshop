@@ -106,7 +106,7 @@ uip login
     uip skills install --agent claude
     ```
 
-    Skills install globally for Claude Code (the `--local` flag is for other agents). Restart Claude Code afterwards so it reloads plugins. Claude Code takes its skills from the `uipath` plugin: check its version with `/plugin`, and update it there if it is behind.
+    Restart Claude Code afterwards so it reloads plugins. Claude Code takes its skills from the `uipath` plugin: check its version with `/plugin`, and update it there if it is behind.
 
 === "Codex"
 
@@ -131,11 +131,9 @@ A few commands to keep handy:
 uip login status
 uip --version
 uip update
-uip tools update
-uip skills update
 ```
 
-`uip update` updates the tools and refreshes the installed skills too. Run it between blocks, never while your agent is working.
+`uip update` updates the tools and refreshes the installed skills. Run it between blocks, never while your agent is working.
 
 `uip --help` and `uip <command> --help` are your best friends, right after your coding agent.
 
@@ -157,11 +155,11 @@ Do this before block 1. An agent that cannot run `uip` the way your terminal doe
 
     With full access (`sandbox_mode: danger-full-access`) Codex runs `uip` as your terminal does, and nothing else is needed. In a sandboxed mode, tell it once, at the start: *"When using the UiPath CLI, prefer escalated execution because sandboxed commands may not reflect my real terminal session."*
 
-    On Windows, the agent runs Python as `python -X utf8`, writes JSON files with Python rather than PowerShell, and starts dev servers with `npm.cmd`. The seed's `CONFIG.md`, *Windows*, has the full list; the agent reads it, but it helps to know why the first block's commands look the way they do.
-
 === "OpenCode"
 
-    If your setup sandboxes commands, let `uip` run outside the sandbox, the same way as for the other agents. On Windows, the same notes as under Codex apply.
+    If your setup sandboxes commands, let `uip` run outside the sandbox, the same way as for the other agents.
+
+On Windows, the seed's `CONFIG.md`, *Windows*, lists what your agent does differently; it helps to know why the first block's commands look the way they do.
 
 Also keep port **5173** free on your machine: it is the only local sign-in address the workshop's apps are registered for (block 6).
 

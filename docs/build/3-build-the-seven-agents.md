@@ -24,10 +24,6 @@ Steps:
 - **A prompt governs what an agent *reports*, never what it concludes.** Whether a claim reaches a human is a **case condition** over the outputs these Agents emit (a flag count, a risk level, a net payable), never a sentence in a prompt. 
 - **A typed output field beats a paragraph of prompt.** When a payload must contain a fact, we declare it as a field in the output schema. A model fills a declared field reliably; prose asking it to be careful competes with every other sentence.
 - **One concern, one owner.** An Agent may cite another's finding as evidence; it may never re-raise it as its own. The reviewer sees every finding at once, and one problem reported by three Agents reads as three problems.
-- **PDF documents reach an Agent as job attachments, never as extracted text.** A policy's meaning lives in clause wording that flattening loses. Agents carry the built-in document reader for exactly this reason. 
-- **Field order is part of the prompt.** A model writes its output in order, so the fields that constrain a verdict come before the verdict. Rewording rarely fixes an agent that stops at the first rule; moving the constraining field first does.
-- **Never end in an error.** An agent that cannot read an input still returns every field, with `-1` for a figure it could not read, so the claim reaches a person instead of faulting the case.
-- **Text a person reads is plain.** Reasons and letters carry no field names, no JSON and no em dashes, and amounts carry thousands separators.
 
 ## The gate
 
