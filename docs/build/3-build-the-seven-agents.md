@@ -15,7 +15,7 @@ Steps:
 - [x] Check `uip login status` and the solution status
 - [x] Read the low-code agent reference files from the skill
 - [x] Build the seven Agents, each owning the rules `contracts/components.md` gives it
-- [x] Test each agent with `uip agent debug`
+- [x] Deploy them once and test each one as a job, several at a time
 - [x] Upload the solution to Studio Web
 - [x] Update `PROGRESS.md`
 
@@ -27,7 +27,7 @@ Steps:
 
 ## The gate
 
-One real invocation per Agent, on a real claim, with `uip agent debug`: it must return what its §7 section says, **including nothing at all on a clean claim**. A grader's score is about structure and wording; only a run answers whether the agent does the thing.
+One real invocation per Agent, on a real claim: it must return what its §7 section says, **including nothing at all on a clean claim**. A grader's score is about structure and wording; only a run answers whether the agent does the thing.
 
 Every agent that computes a figure runs three times on identical inputs and returns the same figures each time, and each figure agrees with its own copies: claimed against the form, net against its envelope. Temperature 0 does not make an agent deterministic; the repeat run is how you find out.
 
