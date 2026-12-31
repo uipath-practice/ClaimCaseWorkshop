@@ -1,7 +1,7 @@
 # Next Steps
 
 !!! tip "You did it"
-    A claim goes in as three PDFs and comes out settled, or in front of exactly the right person. You designed it from a business document, built it in six proven blocks, hunted eleven planted problems, and handed it over pinned, documented and runnable by a stranger.
+    A claim goes in as three PDFs and comes out settled, or in front of exactly the right person. You designed it from a business document, built it in six proven blocks, hunted twelve planted problems, and handed it over pinned, documented and runnable by a stranger.
 
 ## What you learned, beyond this solution
 

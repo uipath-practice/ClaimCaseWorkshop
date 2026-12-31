@@ -34,6 +34,8 @@ The generator takes four dials, and this is where they matter:
 | `profileId` | Repeats a claimant (`claims-profile-01`…`12`): the reproducibility tool |
 | `seed` | Makes the documents themselves identical between runs |
 
+`3e-run/claims.py` in your seat starts a batch with these dials, watches it, decides the gates and scores the result against the key. It proves what a script can: the gates, the outcome, the incidents, the amounts in the letter. Whether the right Agent named the problem, and whether the letter says what the key asks, is yours to read.
+
 A scenario does not guarantee a route; a pinned id does. The `auto-settle` scenario *suppresses* a pin entirely, so aim with the matching fail scenario plus the exact id. Then read the claim's own answer key to confirm the pin landed **before** treating the run as evidence.
 
 ## What to establish
@@ -69,7 +71,7 @@ A finished Verify has a scorecard with one row per planted problem: which compon
     | REVIEW_PRIOR_CLAIM_EROSION | BR-24 | SettlementCalculation: aggregate bound, the earlier claim named | H2 |
     | REVIEW_HISTORY_UNAVAILABLE | B-05 | SettlementCalculation: history unavailable, nothing assumed | H2 |
 
-    All eleven stopped at the gate the key expects, each caught by its owner alone.
+    All eleven stopped at the gate the key expects, each caught by its owner alone. The generator has since gained a twelfth, `REVIEW_COVERAGE_AMBIGUOUS` (BR-18): two endorsements of the policy disagree about the damaged floor. CoverageAnalysis owns it, and it belongs at H2.
 
 **One row is caught by the case, not an Agent.** Amount inflation is arithmetic: claimed total against assessed total. The run moved that comparison out of a prompt and into a case condition, where it cannot over- or under-fire. Derive what you can compute, and leave judgement to the Agents.
 
